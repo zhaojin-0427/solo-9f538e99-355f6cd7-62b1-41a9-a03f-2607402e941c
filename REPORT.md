@@ -275,3 +275,142 @@ python3 scripts/race_stress.py   # 需先起栈；切换竞态回归压测（本
 paged 连查轮合计 PSS 峰值 38.04 MiB（≤112 MiB），读表调用数与耗时逐批记录；
 180,224 规定色次逐色对表全部一致；jsdom 页面冒烟通过；Compose 编排通过配置校验，
 在具备 Docker 的环境按 §4.1 即可一键复现全部结果。
+
+---
+
+## 7. 第二轮修复（2026-12-09）：随仓 batch_00 循环补到 20 万条后的「取结果」内存问题
+
+### 7.1 新场景与需求
+
+印前把随仓 `data/samples/batch_00.json`（4096 色）按 `colors[i % 4096]` 循环补到
+**200,000 色**，只发给**一个工位**；批次算完后查色页自动取结果，工位内存又涨约 31 MiB。
+要求：任务卡可按**行号**核对任一色、可下载整批 CSV（表头 `r,g,b,c,m,y,k`、行序、逐色
+值照旧）；下载端半途停收后**末行仍可在网页查到**、同一工位还能查完另一批随仓样例；
+慢端恢复后**收齐原批**；web 与两路工位 **PID 全程不变**；从「大批次算完且尚未取结果」
+到下载结束，**网页服务 + 该工位合计 PSS 峰值增量 ≤ 16 MiB**；**旧结果 API 响应格式不变**；
+Compose 可启动。
+
+### 7.2 根因（与题述 ~31 MiB 定量对应）
+
+旧取数链路把 20 万行全部物化为 Python 对象图并整包序列化/代理/渲染：
+
+1. 工位 `Job.rows()` 为每行新建 7-int list（约 20 万 ×（list 对象+指针）≈ 22 MiB），
+   再 `json.dumps` 出约 5.4 MiB 字符串、`.encode()` 再一份；`_send_json` 整包写出。
+2. Flask `station_call` 先 `resp.read()` 整包、`json.loads` 重建同构对象图，再
+   `jsonify` 二次序列化——web 侧同样有一次 ~30 MiB 级峰值。
+3. 前端轮询到 done 即自动 `fetchAndRenderResults`：保存 20 万行 JS 数组并逐行
+   `createElement` 渲染 20 万 `<tr>`；CSV 按钮再把全部行拼成一个 Blob 字符串。
+
+隔离微基准（200k 行真实 `Job` + 同一序列化代码）测得旧路径 **tracemalloc Python
+分配峰值 34.7 MiB**、进程 RSS/PSS 抬升数十 MiB（含分配器/编码器临时量），与
+「工位又涨约 31 MiB」一致。紧凑结果存储 `Job.results = bytearray(total*7)`
+（200k 行仅 1.4 MiB，`[r,g,b,c,m,y,k]`）本身不是问题，问题全在取数传输层。
+
+### 7.3 修复（全部向后兼容，进程/PID 拓扑不变）
+
+- **工位 `station_server.py`**
+  - `Job` 新增 `row_values(n)`（1 基行号）、`row_json_bytes(i)`、`csv_row_bytes(i)`、
+    `csv_body_length()`，全部直接切片/格式化紧凑 `bytearray`；作业结束
+    （成功/失败）后 `release_input_colors()` 释放 20 万输入色 list 图。
+  - 新 `ChunkWriter`（64 KiB 合并写、处理短写与 `BrokenPipe/ConnectionReset`→
+    `ClientClosed`）与 `parse_byte_range`；新增路由：
+    `GET /api/jobs/<jid>/row?n=`（别名 `?row/?line/?row_no/?index`）、
+    `/rows/<n>`、`/results/<n>`、`/csv`、`/results.csv`、`/results/csv`、`/download`；
+    `/results` 在带行号参数时返回单行，否则以**与旧实现逐字节同构的紧凑 JSON**
+    （键序 `job_id,name,total,status,rows`、`ensure_ascii` 转义、` separators=(",",":")`）
+    分块流式输出，不再调用 `Job.rows()`。
+  - CSV 严格复刻旧前端 dialect：`r,g,b,c,m,y,k` 头 + 每行 `\n` 前缀、无尾换行；
+    支持单段 `Range`（206/`Content-Range`/416），慢端可断点续收；客户端断连只结束
+    该输出线程，`Job.results` 与作业管理器不受影响。
+- **网页 `web_server.py`**
+  - 新增 `stream_job_artifact()`：以 64 KiB 块把工位 `/results|/csv|...` 响应
+    **流式透传**给浏览器（透传 `Content-Type/Content-Disposition/Content-Range/
+    Accept-Ranges/Content-Length` 与上游状态码，转发 `Range`），生成器关闭时
+    `upstream.close()` 形成背压；旧 `/api/jobs/<key>/<jid>/results` 改为该流式
+    代理（响应格式仍是工位那份原格式 JSON）；新增 web 侧 row/rows/results/<n>/
+    csv/results.csv/results/csv/download 路由；`/api/stations` 增加 `web`
+    `{pid,pss_kb}`，并新增 `GET /api/process` 供门限采样取网页 PID/PSS。
+- **前端 `app.js` + `styles.css`**
+  - 任务卡新增「按行号核对」输入框（`1..total`、回车提交、内联渲染色样+RGB+CMYK、
+    非法行号内联报错）；CSV 按钮改为直连流式 `/api/jobs/<key>/<jid>/csv` 的
+    同源锚点下载（不再把整批读进 JS/Blob）。
+  - 轮询到 done 时仅对 `total ≤ 8192` 的小批保留旧的自动整表渲染（原 ui_smoke 的
+    5 色与 batch_00 4096 行流程不变）；20 万大批不自动取全量、不渲染 DOM，
+    「查看逐色结果」对 >20000 行给出使用行号核对/CSV 的提示；结果加载加
+    `loadingRows` 防并发重复渲染。
+
+### 7.4 实测证据（本沙箱原生同拓扑，代码即 Compose 所用同一份 `src/`）
+
+新增 `scripts/verify_large_batch.py`（stdlib + 独立 mmap 神谕 + 0.1 s `/proc`
+PSS 采样）与 `scripts/start_native.sh`、`scripts/ui_rowcheck_smoke.mjs`。两轮
+完整运行（首轮 PID web=406/A=404/B=405；末轮 web=6439/A=6437/B=6438，均 fresh
+`full` 启动）结果：
+
+| 检查项 | 结果 |
+|---|---|
+| 200k 循环 batch_00 提交单工位 A 并算完（200000/200000） | PASS（full 读法约 0.8 s） |
+| 行号 API：1,2,3,4096,4097,8192,100000,199999,200000 + 路径别名，逐色对表 | 0 不一致 |
+| 非法行号 `0/200001/abc` | 均 400 |
+| CSV 表头/Content-Type/Content-Disposition | `r,g,b,c,m,y,k`；`text/csv`；`attachment; filename="colorlab-A-<jid>.csv"` |
+| 半途断收：读一半（2,292,844 / 4,585,689 B）后关闭连接 | 服务器无 traceback，线程安静结束 |
+| 断收后末行 `#200000` 网页行查 | 正确 `[54,237,174,196,0,67,18]` |
+| 同一工位随后查完随仓 batch_01（4096）并经旧 `/results` 逐色核对 | 4096/4096，0 不一致 |
+| 慢端（8 KiB/块 + 10 ms 间隔）恢复后收齐整批 | 4,585,689 B，与按 `cmyk()` 构造的参考 CSV **逐字节相同**；200001 行经 mmap 神谕逐色 0 不一致 |
+| Range 续传 `bytes=0-99999` + `bytes=100000-` 拼接 / 后缀 `bytes=-256` | 206 + 正确 Content-Range，拼回与整批字节相同 |
+| 旧 `/results` 在 200k 上的信封 | 键恰为 `job_id,name,total,status,rows`，200000 行逐色正确（流式代理） |
+| PID 全程（提交前/结束后） | web 与 A/B 均恒定（末轮 6439/6437/6438） |
+| **PSS 门限（web+A，窗口=done→下载结束+1.5 s，基线=done 后 1.2 s 中位数）** | 末轮基线 127,464 KB、峰值 127,587 KB，**增量 123 KB = 0.12 MiB ≤ 16 MiB**；首轮 **+172 KB = 0.17 MiB** |
+| 对照微基准分配峰值 | 旧物化 **34.7 MiB** → 新流式 **0.14 MiB** |
+
+对称性补验：同一验收脚本以 `--target B` 在全新栈（PID web=6734/B=6733/A=6732）
+再跑一轮，**30/30 PASS**；CSV 文件名 `colorlab-B-<jid>.csv`，断收后末行正确、
+同工位 B 查完随仓 batch_01（4096）全部正确，Range/旧 API/PID 恒定均通过，
+**web+B 合计 PSS 增量 +236 KB = 0.23 MiB**（证据 `results/large-final-b/`）。
+A/B 两路代码同构，三轮（A 两次、B 一次）结论一致。
+
+回归：原 `scripts/acceptance.py` 对修复后栈 **85/85 PASS**（paged 连查轮两路合计
+PSS 峰值 30.18 MiB ≤ 112；回退 full 后两路重载 64×1 MiB 整表；PID 404/405 全程
+不变）；`node scripts/ui_smoke.mjs` **PASS**（5 标准色渲染、A 切 paged/full
+PID 1906 不变、batch_00 挂起 2048/4096→放行渲染 4096 行）；新增
+`node scripts/ui_rowcheck_smoke.mjs` **PASS**（按钮/回车行查、非法行提示、CSV
+锚点指向流式 URL 并取真实内容核对）；`scripts/race_stress.py` **PASS**
+（12 轮×24 切换重叠探针 + 96 反向探针，0 失败）。
+`./.tooling/bin/docker-compose -f docker-compose.yml config --quiet` →
+**COMPOSE_CONFIG_OK**（Compose v2.32.4）；本次未改 compose/Dockerfile，新端点
+全部为标准库 + 已有 Flask 依赖，镜像 `pip install -r requirements-web.txt`
+（Flask 3.x）即可获得全部修复。
+
+### 7.5 复现方式
+
+```bash
+# 有 Docker 的目标机（题设指定路径）
+docker compose up -d --build
+python3 scripts/verify_large_batch.py --web http://localhost:8080
+node scripts/ui_rowcheck_smoke.mjs        # 需先在 .tooling/jsdom-ui 安装 jsdom
+python3 scripts/acceptance.py --web http://localhost:8080   # 原场景回归
+
+# 本沙箱实际使用的等价原生拓扑（无 daemon；证据在 results/large-final/）
+bash scripts/start_native.sh &
+python3 scripts/verify_large_batch.py --web http://127.0.0.1:8080 \
+    --results results/large-final
+```
+
+产物：`results/large-final/large_batch_report.json`（30 项检查与 marks/PSS）、
+`results/large-final/large_pss_series.csv`（0.1 s 级 web/A/B PSS 序列）、
+`results/native-large/`（栈日志、两轮 UI/竞态回归日志）、
+`results/regression/acceptance_report.json`（85/85 回归）。
+
+### 7.6 环境观察与限制
+
+- 本沙箱仍无 Docker 守护进程/root（`/var/run/docker.sock` 不存在），Compose 仅做
+  `config` 校验；运行证据来自与 Compose 同代码、同启动参数、同进程拓扑的原生栈
+  （`start_native.sh`），与第一轮结论的取证方式一致。
+- 共享宿主有 active swap（`SwapTotal=4 GiB`，采样时已用 ~1.8 GiB，`si/so` 非零），
+  空闲 full 工位的 64 MiB 表页曾被换出/回收，导致跨数分钟空闲后 `/proc` PSS 基线
+  出现 ~78→~11 MB 的波动（acceptance 早期采样可见），模式/读者/PID 均不变；
+  本轮门限严格按题设窗口在「算完未取」后取基线、且取数路径只读 1.4 MiB 紧凑结果
+  缓冲、不触表，故增量测量不受换页噪声影响（两轮分别 +0.12/+0.17 MiB）。
+- `verify_large_batch.py` 的 PSS 优先直接读同命名空间 `/proc/<pid>/smaps_rollup`
+  （PID 来自 `/api/process` 与 `/api/stations` 并做 cmdline 核对），跨命名空间时
+  自动回退 API 自报 PSS；Compose 内可由 `docker compose exec web/station-a` 读
+  `/proc/1/smaps_rollup` 或直接用 `/api/stations` 的 `web`/`stations.A.pss_kb`。

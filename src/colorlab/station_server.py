@@ -23,17 +23,26 @@ import gc
 import json
 import os
 import platform
+import re
 import threading
 import time
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 from .common import (
     TABLE_SIZE, PAGE_SIZE, CHUNK_SIZE, FULL_LOAD_CHUNK, MODES, MODE_LABELS,
     rgb_index,
 )
+
+# CSV dialect produced by the original page downloader
+# (``header + "\n" + row1 + "\n" + ...`` with no trailing newline):
+# the header and every row's ``r,g,b,c,m,y,k`` values stay byte-for-byte the
+# same; only the transport changes from "materialise whole JSON/rows" to a
+# bounded chunked stream straight out of the compact result bytearray.
+CSV_HEADER = b"r,g,b,c,m,y,k"
+CSV_WRITE_CHUNK = 64 << 10
 
 # ---------------------------------------------------------------------------
 # Metrics
@@ -82,6 +91,74 @@ def read_pss_kb() -> int | None:
     except OSError:
         pass
     return None
+
+
+class ClientClosed(Exception):
+    """Raised when the downloader stops receiving / closes the connection."""
+
+
+class ChunkWriter:
+    """Coalescing, partial-write-safe writer for streaming responses.
+
+    Result rows are emitted straight from the compact ``Job.results``
+    bytearray through a small bounded buffer, so serving a 200k-row CSV or
+    JSON result never materialises the row list / full response body.
+    """
+
+    def __init__(self, wfile: Any, buffer_size: int = CSV_WRITE_CHUNK) -> None:
+        self.wfile = wfile
+        self.buffer_size = buffer_size
+        self.buf = bytearray()
+
+    def write(self, data: bytes) -> None:
+        self.buf.extend(data)
+        if len(self.buf) >= self.buffer_size:
+            self.flush()
+
+    def flush(self) -> None:
+        if not self.buf:
+            return
+        data = bytes(self.buf)
+        view = memoryview(data)
+        while view:
+            try:
+                n = self.wfile.write(view)
+            except (BrokenPipeError, ConnectionResetError, OSError) as exc:
+                raise ClientClosed(str(exc)) from exc
+            if not n:
+                raise ClientClosed("short write to client")
+            view = view[n:]
+        try:
+            self.wfile.flush()
+        except (BrokenPipeError, ConnectionResetError, OSError) as exc:
+            raise ClientClosed(str(exc)) from exc
+        self.buf.clear()
+
+
+def parse_byte_range(header: str | None, total: int) -> tuple[int, int] | None:
+    """Parse a single ``Range: bytes=start-end`` header (inclusive).
+
+    Returns ``(start, end)`` clamped to the body, or ``None`` when the header
+    is absent/malformed/unsatisfiable (caller then answers 416 or full body).
+    """
+    if not header:
+        return None
+    m = re.fullmatch(r"\s*bytes\s*=\s*(\d*)-(\d*)\s*", header)
+    if not m:
+        return None
+    a, b = m.group(1), m.group(2)
+    if not a and not b:
+        return None
+    if not a:  # suffix range: bytes=-N → last N bytes
+        n = int(b)
+        if n <= 0:
+            return None
+        return max(0, total - n), total - 1
+    start = int(a)
+    end = int(b) if b else total - 1
+    if start >= total or end < start:
+        return None
+    return start, min(end, total - 1)
 
 
 # ---------------------------------------------------------------------------
@@ -278,12 +355,19 @@ class Job:
                  pause_at: float | None) -> None:
         self.id = job_id
         self.name = name or job_id
-        self.colors = colors
+        # The submitted colors are only needed while the worker is chunking the
+        # job; released as soon as the run finishes so a 200k-color batch does
+        # not keep ~200k small Python lists resident for the job's lifetime.
+        self.colors: list[list[int]] | None = colors
         self.total = len(colors)
         self.pause_at = pause_at
         self.status = "queued"          # queued|running|paused|done|error
         self.processed = 0
-        self.results = bytearray(self.total * 7)   # r,g,b,c,m,y,k per color
+        # Compact result store: exactly 7 bytes per color
+        # [r, g, b, C, M, Y, K] — 1.4 MiB even for 200k rows.  Every result
+        # endpoint (single row / streaming JSON / streaming CSV) reads from
+        # this buffer instead of materialising Python row objects.
+        self.results = bytearray(self.total * 7)
         self.resume_event = threading.Event()
         self.resume_event.set()
         self.auto_paused = False
@@ -325,6 +409,38 @@ class Job:
 
     def rows(self) -> list[list[int]]:
         return [list(self.results[i * 7:(i + 1) * 7]) for i in range(self.total)]
+
+    # -- memory-bounded result access (large batches) ----------------------
+    def row_values(self, row_no: int) -> list[int]:
+        """Return the 7 values ``[r,g,b,c,m,y,k]`` of a 1-based line number."""
+        if not isinstance(row_no, int) or row_no < 1 or row_no > self.total:
+            raise ValueError(f"row number must be in 1..{self.total}, got {row_no!r}")
+        o = (row_no - 1) * 7
+        return [self.results[o + j] for j in range(7)]
+
+    def row_json_bytes(self, i: int) -> bytes:
+        """Compact JSON array for zero-based row ``i``, e.g. ``[12,34,56,...]``."""
+        o = i * 7
+        return (f"[{self.results[o]},{self.results[o + 1]},{self.results[o + 2]},"
+                f"{self.results[o + 3]},{self.results[o + 4]},{self.results[o + 5]},"
+                f"{self.results[o + 6]}]").encode("ascii")
+
+    def csv_row_bytes(self, i: int) -> bytes:
+        """One CSV line (without line separator) for zero-based row ``i``."""
+        o = i * 7
+        return (f"{self.results[o]},{self.results[o + 1]},{self.results[o + 2]},"
+                f"{self.results[o + 3]},{self.results[o + 4]},{self.results[o + 5]},"
+                f"{self.results[o + 6]}").encode("ascii")
+
+    def csv_body_length(self) -> int:
+        """Exact length of the streamed CSV (header + ``\\n`` per row)."""
+        total = len(CSV_HEADER)
+        for i in range(self.total):
+            total += 1 + len(self.csv_row_bytes(i))
+        return total
+
+    def release_input_colors(self) -> None:
+        self.colors = None
 
 
 class JobManager:
@@ -400,9 +516,13 @@ class JobManager:
                     job.resume_event.clear()
                     job.resume_event.wait()
                     job.status = "running"
+            job.release_input_colors()
             job.status = "done"
             job.finished_epoch = time.time()
         except Exception as exc:  # noqa: BLE001 - report any failure to the API
+            # Drop the input color graph even on failure; the compact result
+            # buffer keeps whatever rows were computed.
+            job.release_input_colors()
             # Set the diagnostic before the status so a concurrent snapshot can
             # never observe status="error" with error=None.
             job.error = f"{type(exc).__name__}: {exc}\n{traceback.format_exc()}"
@@ -458,9 +578,134 @@ def make_handler(engine: Engine, manager: JobManager, station_name: str):
                 out.append(triple)
             return out
 
+        # -- result retrieval (memory-bounded) ------------------------------
+        def _row_payload(self, job: Job, row_no: int) -> dict[str, Any]:
+            values = job.row_values(row_no)
+            return {
+                "ok": True,
+                "service": "colorlab-station",
+                "station": station_name,
+                "job_id": job.id,
+                "name": job.name,
+                "total": job.total,
+                "status": job.status,
+                "row_no": row_no,
+                "index": row_no - 1,
+                "values": values,          # [r,g,b,c,m,y,k]
+                "row": values,            # alias
+                "rgb": values[:3],
+                "cmyk": values[3:],
+            }
+
+        def _send_row(self, job: Job, raw_no: str | int | None) -> None:
+            try:
+                row_no = int(raw_no)
+            except (TypeError, ValueError):
+                self._send_json(400, {"ok": False,
+                                      "error": f"row number must be an integer, got {raw_no!r}"})
+                return
+            try:
+                self._send_json(200, self._row_payload(job, row_no))
+            except ValueError as exc:
+                self._send_json(400, {"ok": False, "error": str(exc)})
+
+        def _serve_results_stream(self, job: Job) -> None:
+            """Old ``/results`` response format, streamed from the compact store.
+
+            The wire document is identical to the historical
+            ``json.dumps({"job_id", "name", "total", "status", "rows"},
+            separators=(",", ":"))`` body, but no ``Job.rows()`` object graph
+            and no full response string are ever built.
+            """
+            prefix = (
+                b'{"job_id":' + json.dumps(job.id, separators=(",", ":")).encode("utf-8")
+                + b',"name":' + json.dumps(job.name, separators=(",", ":")).encode("utf-8")
+                + b',"total":' + str(job.total).encode("ascii")
+                + b',"status":' + json.dumps(job.status, separators=(",", ":")).encode("utf-8")
+                + b',"rows":['
+            )
+            suffix = b"]}"
+            rows_len = 0
+            for i in range(job.total):
+                if i:
+                    rows_len += 1  # separating comma
+                rows_len += len(job.row_json_bytes(i))
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(prefix) + rows_len + len(suffix)))
+            self.end_headers()
+            writer = ChunkWriter(self.wfile)
+            try:
+                writer.write(prefix)
+                for i in range(job.total):
+                    if i:
+                        writer.write(b",")
+                    writer.write(job.row_json_bytes(i))
+                writer.write(suffix)
+                writer.flush()
+            except ClientClosed:
+                # Downloader went away mid-body; job data stays intact.
+                return
+
+        def _serve_csv(self, job: Job, range_header: str | None) -> None:
+            """Stream the whole batch as CSV (same dialect as the old page).
+
+            Supports a single ``Range: bytes=...`` request so a slow client
+            that stopped halfway can resume and still collect every row.
+            """
+            total = job.csv_body_length()
+            rng = parse_byte_range(range_header, total)
+            if range_header and rng is None:
+                self.send_response(416)
+                self.send_header("Content-Type", "text/csv; charset=utf-8")
+                self.send_header("Content-Range", f"bytes */{total}")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            if rng is None:
+                start, end, ranged = 0, total - 1, False
+            else:
+                start, end = rng
+                ranged = True
+            filename = f"colorlab-{station_name}-{job.id}.csv"
+            self.send_response(206 if ranged else 200)
+            self.send_header("Content-Type", "text/csv; charset=utf-8")
+            self.send_header("Content-Disposition",
+                             f'attachment; filename="{filename}"')
+            self.send_header("Accept-Ranges", "bytes")
+            if ranged:
+                self.send_header("Content-Range", f"bytes {start}-{end}/{total}")
+            self.send_header("Content-Length", str(end - start + 1))
+            self.end_headers()
+
+            writer = ChunkWriter(self.wfile)
+            pos = 0
+            try:
+                def feed(piece: bytes) -> None:
+                    nonlocal pos
+                    p_start, p_end = pos, pos + len(piece)
+                    pos = p_end
+                    if p_end <= start or p_start > end:
+                        return
+                    a = max(0, start - p_start)
+                    b = min(len(piece), end - p_start + 1)
+                    writer.write(piece[a:b])
+
+                feed(CSV_HEADER)
+                for i in range(job.total):
+                    feed(b"\n")
+                    feed(job.csv_row_bytes(i))
+                writer.flush()
+            except ClientClosed:
+                # Aborted/slow download: the worker thread simply stops; the
+                # compact result store and the job remain queryable.
+                return
+
         # -- GET ------------------------------------------------------------
         def do_GET(self) -> None:  # noqa: N802
-            path = urlparse(self.path).path.rstrip("/") or "/"
+            parsed = urlparse(self.path)
+            path = parsed.path.rstrip("/") or "/"
+            query = parse_qs(parsed.query)
             try:
                 if path == "/health" or path == "/api/stats":
                     st = engine.status()
@@ -474,25 +719,58 @@ def make_handler(engine: Engine, manager: JobManager, station_name: str):
                     self._send_json(200, {"jobs": manager.list_snapshots()})
                     return
                 parts = path.split("/")
-                # /api/jobs/<jid>[/results]
+                # /api/jobs/<jid>[/results|/csv|/row|/rows/<n>|...]
                 if len(parts) >= 4 and parts[1] == "api" and parts[2] == "jobs":
                     jid = parts[3]
                     job = manager.get(jid)
                     if job is None:
                         self._send_json(404, {"ok": False, "error": f"unknown job {jid}"})
                         return
-                    if len(parts) == 5 and parts[4] == "results":
-                        self._send_json(200, {
-                            "job_id": job.id, "name": job.name, "total": job.total,
-                            "status": job.status, "rows": job.rows(),
-                        })
-                        return
+                    tail = parts[4] if len(parts) >= 5 else ""
+                    # /api/jobs/<jid> — status snapshot (original API)
                     if len(parts) == 4:
                         self._send_json(200, job.snapshot())
                         return
+                    # /api/jobs/<jid>/results — original full-results format,
+                    # optionally narrowed with ?n= / ?row= for one line.
+                    if tail == "results" and len(parts) == 5:
+                        row_param = (query.get("n") or query.get("row")
+                                     or query.get("row_no") or query.get("line")
+                                     or query.get("index") or [None])[0]
+                        if row_param is not None:
+                            self._send_row(job, row_param)
+                        else:
+                            self._serve_results_stream(job)
+                        return
+                    # /api/jobs/<jid>/results/csv — CSV alias under results
+                    if tail == "results" and len(parts) == 6 and parts[5] == "csv":
+                        self._serve_csv(job, self.headers.get("Range"))
+                        return
+                    # /api/jobs/<jid>/results/<n> — path-style single row
+                    if tail == "results" and len(parts) == 6:
+                        self._send_row(job, parts[5])
+                        return
+                    # /api/jobs/<jid>/rows/<n> — path-style single row
+                    if tail == "rows" and len(parts) == 6:
+                        self._send_row(job, parts[5])
+                        return
+                    # /api/jobs/<jid>/row?n=<1-based> — query-style single row
+                    if tail == "row" and len(parts) == 5:
+                        row_param = (query.get("n") or query.get("row")
+                                     or query.get("row_no") or query.get("line")
+                                     or query.get("index") or [None])[0]
+                        self._send_row(job, row_param)
+                        return
+                    # Streaming whole-batch CSV (several conventional aliases).
+                    if tail in ("csv", "download", "results.csv"):
+                        self._serve_csv(job, self.headers.get("Range"))
+                        return
                 self._send_json(404, {"ok": False, "error": f"unknown path {path}"})
             except Exception as exc:  # noqa: BLE001
-                self._send_json(500, {"ok": False, "error": f"{type(exc).__name__}: {exc}"})
+                try:
+                    self._send_json(500, {"ok": False, "error": f"{type(exc).__name__}: {exc}"})
+                except OSError:
+                    pass
 
         # -- POST ------------------------------------------------------------
         def do_POST(self) -> None:  # noqa: N802

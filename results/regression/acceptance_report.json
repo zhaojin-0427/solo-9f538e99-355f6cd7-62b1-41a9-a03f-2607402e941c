@@ -1,5 +1,5 @@
 {
-  "started_at": "2026-12-08T20:34:41.276223+00:00",
+  "started_at": "2026-12-09T03:51:03.423542+00:00",
   "web": "http://127.0.0.1:8080",
   "checks": [
     {
@@ -150,7 +150,7 @@
     {
       "name": "PIDs unchanged after paged switch (two resident processes)",
       "ok": true,
-      "detail": "before={'A': 10285, 'B': 10287} after={'A': 10285, 'B': 10287}"
+      "detail": "before={'A': 404, 'B': 405} after={'A': 404, 'B': 405}"
     },
     {
       "name": "both paths now report paged mode",
@@ -165,202 +165,202 @@
     {
       "name": "sample-00 path A: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=215.29 mism=0"
+      "detail": "calls=4096 read_ms=399.228 mism=0"
     },
     {
       "name": "sample-00 path B: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=227.654 mism=0"
+      "detail": "calls=4096 read_ms=401.869 mism=0"
     },
     {
       "name": "sample-01 path A: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=241.583 mism=0"
+      "detail": "calls=4096 read_ms=304.835 mism=0"
     },
     {
       "name": "sample-01 path B: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=224.501 mism=0"
+      "detail": "calls=4096 read_ms=305.429 mism=0"
     },
     {
       "name": "sample-02 path A: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=185.152 mism=0"
+      "detail": "calls=4096 read_ms=207.367 mism=0"
     },
     {
       "name": "sample-02 path B: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=181.773 mism=0"
+      "detail": "calls=4096 read_ms=204.357 mism=0"
     },
     {
       "name": "sample-03 path A: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=187.55 mism=0"
+      "detail": "calls=4096 read_ms=108.428 mism=0"
     },
     {
       "name": "sample-03 path B: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=188.868 mism=0"
+      "detail": "calls=4096 read_ms=107.369 mism=0"
     },
     {
       "name": "sample-04 path A: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=232.834 mism=0"
+      "detail": "calls=4096 read_ms=50.311 mism=0"
     },
     {
       "name": "sample-04 path B: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=181.018 mism=0"
+      "detail": "calls=4096 read_ms=47.713 mism=0"
     },
     {
       "name": "sample-05 path A: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=197.31 mism=0"
+      "detail": "calls=4096 read_ms=16.581 mism=0"
     },
     {
       "name": "sample-05 path B: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=194.038 mism=0"
+      "detail": "calls=4096 read_ms=19.027 mism=0"
     },
     {
       "name": "sample-06 path A: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=226.65 mism=0"
+      "detail": "calls=4096 read_ms=15.526 mism=0"
     },
     {
       "name": "sample-06 path B: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=213.366 mism=0"
+      "detail": "calls=4096 read_ms=12.038 mism=0"
     },
     {
       "name": "sample-07 path A: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=201.773 mism=0"
+      "detail": "calls=4096 read_ms=12.835 mism=0"
     },
     {
       "name": "sample-07 path B: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=217.755 mism=0"
+      "detail": "calls=4096 read_ms=11.326 mism=0"
     },
     {
       "name": "sample-08 path A: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=222.65 mism=0"
+      "detail": "calls=4096 read_ms=8.826 mism=0"
     },
     {
       "name": "sample-08 path B: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=180.166 mism=0"
+      "detail": "calls=4096 read_ms=9.155 mism=0"
     },
     {
       "name": "sample-09 path A: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=224.801 mism=0"
+      "detail": "calls=4096 read_ms=12.875 mism=0"
     },
     {
       "name": "sample-09 path B: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=234.022 mism=0"
+      "detail": "calls=4096 read_ms=16.076 mism=0"
     },
     {
       "name": "sample-10 path A: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=221.078 mism=0"
+      "detail": "calls=4096 read_ms=8.398 mism=0"
     },
     {
       "name": "sample-10 path B: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=215.545 mism=0"
+      "detail": "calls=4096 read_ms=9.503 mism=0"
     },
     {
       "name": "sample-11 path A: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=229.98 mism=0"
+      "detail": "calls=4096 read_ms=9.035 mism=0"
     },
     {
       "name": "sample-11 path B: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=228.566 mism=0"
+      "detail": "calls=4096 read_ms=8.384 mism=0"
     },
     {
       "name": "sample-12 path A: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=241.186 mism=0"
+      "detail": "calls=4096 read_ms=8.178 mism=0"
     },
     {
       "name": "sample-12 path B: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=242.656 mism=0"
+      "detail": "calls=4096 read_ms=8.159 mism=0"
     },
     {
       "name": "sample-13 path A: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=232.052 mism=0"
+      "detail": "calls=4096 read_ms=12.391 mism=0"
     },
     {
       "name": "sample-13 path B: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=212.423 mism=0"
+      "detail": "calls=4096 read_ms=11.822 mism=0"
     },
     {
       "name": "sample-14 path A: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=205.635 mism=0"
+      "detail": "calls=4096 read_ms=11.859 mism=0"
     },
     {
       "name": "sample-14 path B: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=238.955 mism=0"
+      "detail": "calls=4096 read_ms=8.173 mism=0"
     },
     {
       "name": "sample-15 path A: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=241.315 mism=0"
+      "detail": "calls=4096 read_ms=8.967 mism=0"
     },
     {
       "name": "sample-15 path B: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=240.15 mism=0"
+      "detail": "calls=4096 read_ms=8.096 mism=0"
     },
     {
       "name": "sample-16 path A: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=235.735 mism=0"
+      "detail": "calls=4096 read_ms=10.961 mism=0"
     },
     {
       "name": "sample-16 path B: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=220.587 mism=0"
+      "detail": "calls=4096 read_ms=8.306 mism=0"
     },
     {
       "name": "sample-17 path A: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=240.327 mism=0"
+      "detail": "calls=4096 read_ms=9.259 mism=0"
     },
     {
       "name": "sample-17 path B: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=229.835 mism=0"
+      "detail": "calls=4096 read_ms=14.672 mism=0"
     },
     {
       "name": "sample-18 path A: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=280.279 mism=0"
+      "detail": "calls=4096 read_ms=8.771 mism=0"
     },
     {
       "name": "sample-18 path B: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=257.909 mism=0"
+      "detail": "calls=4096 read_ms=8.038 mism=0"
     },
     {
       "name": "sample-19 path A: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=237.994 mism=0"
+      "detail": "calls=4096 read_ms=8.514 mism=0"
     },
     {
       "name": "sample-19 path B: 4096 colors match table",
       "ok": true,
-      "detail": "calls=4096 read_ms=265.585 mism=0"
+      "detail": "calls=4096 read_ms=7.911 mism=0"
     },
     {
       "name": "40 sample runs recorded (20 batches x 2 paths)",
@@ -385,12 +385,12 @@
     {
       "name": "B0 path A all 8192 colors match table after release",
       "ok": true,
-      "detail": "processed=8192 calls=4096 read_ms=248.274 mism=0"
+      "detail": "processed=8192 calls=4096 read_ms=14.134 mism=0"
     },
     {
       "name": "B0 path B all 8192 colors match table after release",
       "ok": true,
-      "detail": "processed=8192 calls=4096 read_ms=283.867 mism=0"
+      "detail": "processed=8192 calls=4096 read_ms=6.549 mism=0"
     },
     {
       "name": "rollback to full reader ok on both paths",
@@ -400,12 +400,12 @@
     {
       "name": "PIDs unchanged after rollback (same two resident processes)",
       "ok": true,
-      "detail": "initial={'A': 10285, 'B': 10287} paged={'A': 10285, 'B': 10287} full={'A': 10285, 'B': 10287}"
+      "detail": "initial={'A': 404, 'B': 405} paged={'A': 404, 'B': 405} full={'A': 404, 'B': 405}"
     },
     {
       "name": "both paths back in full mode and re-read whole table (64 x 1MiB calls)",
       "ok": true,
-      "detail": "{\"A\": {\"load_bytes\": 67108864, \"load_read_calls\": 64, \"load_read_ms\": 145.093, \"load_wall_s\": 0.1721, \"mode\": \"full\", \"resident_bytes\": 67108864}, \"B\": {\"load_bytes\": 67108864, \"load_read_calls\": 64, \"load_read_ms\": 150.491, \"load_wall_s\": 0.1773, \"mode\": \"full\", \"resident_bytes\": 67108864}}"
+      "detail": "{\"A\": {\"load_bytes\": 67108864, \"load_read_calls\": 64, \"load_read_ms\": 94.281, \"load_wall_s\": 0.1394, \"mode\": \"full\", \"resident_bytes\": 67108864}, \"B\": {\"load_bytes\": 67108864, \"load_read_calls\": 64, \"load_read_ms\": 93.403, \"load_wall_s\": 0.1411, \"mode\": \"full\", \"resident_bytes\": 67108864}}"
     },
     {
       "name": "concurrent probes during rollback all succeed & match table",
@@ -425,22 +425,22 @@
     {
       "name": "PSS peak of two service processes during paged round <= 112 MiB",
       "ok": true,
-      "detail": "peak=38.03 MiB (source=proc_sum_kb, limit=112 MiB; full-mode baseline peak=155.99 MiB)"
+      "detail": "peak=30.18 MiB (source=proc_sum_kb, limit=112 MiB; full-mode baseline peak=53.35 MiB)"
     }
   ],
   "marks": {
-    "scenario_start": 0.099,
-    "b0_submit": 1.099,
-    "b0_paused": 4.266,
-    "switch_paged_start": 4.267,
-    "switch_paged_done": 4.304,
-    "samples_start": 4.492,
-    "samples_done": 12.405,
-    "release_start": 12.406,
-    "release_done": 12.846,
-    "rollback_start": 14.848,
-    "rollback_done": 15.084,
-    "scenario_end": 15.28
+    "scenario_start": 0.28,
+    "b0_submit": 1.28,
+    "b0_paused": 4.888,
+    "switch_paged_start": 4.889,
+    "switch_paged_done": 4.984,
+    "samples_start": 5.149,
+    "samples_done": 10.646,
+    "release_start": 10.646,
+    "release_done": 10.896,
+    "rollback_start": 12.897,
+    "rollback_done": 13.113,
+    "scenario_end": 13.308
   },
   "table_sha256": "e627c97829b11aeb92b25391e0255a409d2fe80fcb195a707c95dd988a0a980c",
   "coverage": {
@@ -449,27 +449,27 @@
   },
   "initial_stations": {
     "A": {
-      "pid": 10285,
+      "pid": 404,
       "mode": "full",
-      "pss_kb": 77708,
+      "pss_kb": 10608,
       "reader": {
         "load_bytes": 67108864,
         "load_read_calls": 64,
-        "load_read_ms": 34.128,
-        "load_wall_s": 0.0709,
+        "load_read_ms": 84.264,
+        "load_wall_s": 0.1075,
         "mode": "full",
         "resident_bytes": 67108864
       }
     },
     "B": {
-      "pid": 10287,
+      "pid": 405,
       "mode": "full",
-      "pss_kb": 77675,
+      "pss_kb": 12033,
       "reader": {
         "load_bytes": 67108864,
         "load_read_calls": 64,
-        "load_read_ms": 35.014,
-        "load_wall_s": 0.0713,
+        "load_read_ms": 78.609,
+        "load_wall_s": 0.1097,
         "mode": "full",
         "resident_bytes": 67108864
       }
@@ -478,13 +478,13 @@
   "suspended_batch": {
     "size": 8192,
     "jobs": {
-      "A": "job-10285-1796762082413-1",
-      "B": "job-10287-1796762082412-1"
+      "A": "job-404-1796788264807-3",
+      "B": "job-405-1796788264787-1"
     }
   },
   "switch_paged": {
     "http": 200,
-    "ms": 37.0,
+    "ms": 95.0,
     "response": {
       "mode": "paged",
       "ok": true,
@@ -495,8 +495,8 @@
             "label": "省内存读法（4 KiB 分页 pread）",
             "mode": "paged",
             "ok": true,
-            "pid": 10285,
-            "pss_kb": 14477,
+            "pid": 404,
+            "pss_kb": 13547,
             "reader": {
               "distinct_pages_touched": 0,
               "lookup_read_bytes": 0,
@@ -508,10 +508,10 @@
             },
             "station": "A",
             "stats": {
-              "read_bytes": 67129344,
-              "read_calls": 69,
-              "read_mib": 64.02,
-              "read_ms": 41.109
+              "read_bytes": 67141632,
+              "read_calls": 72,
+              "read_mib": 64.031,
+              "read_ms": 84.373
             }
           }
         },
@@ -521,8 +521,8 @@
             "label": "省内存读法（4 KiB 分页 pread）",
             "mode": "paged",
             "ok": true,
-            "pid": 10287,
-            "pss_kb": 14424,
+            "pid": 405,
+            "pss_kb": 13061,
             "reader": {
               "distinct_pages_touched": 0,
               "lookup_read_bytes": 0,
@@ -534,10 +534,10 @@
             },
             "station": "B",
             "stats": {
-              "read_bytes": 67121152,
-              "read_calls": 67,
-              "read_mib": 64.012,
-              "read_ms": 39.166
+              "read_bytes": 67112960,
+              "read_calls": 65,
+              "read_mib": 64.004,
+              "read_ms": 80.182
             }
           }
         }
@@ -554,8 +554,8 @@
           "ok": true,
           "colors": 16,
           "mismatches": 0,
-          "read_calls": 0,
-          "read_ms": 0.0
+          "read_calls": 16,
+          "read_ms": 4.5
         },
         {
           "i": 1,
@@ -563,8 +563,8 @@
           "ok": true,
           "colors": 16,
           "mismatches": 0,
-          "read_calls": 16,
-          "read_ms": 15.322
+          "read_calls": 0,
+          "read_ms": 0.0
         },
         {
           "i": 2,
@@ -573,7 +573,7 @@
           "colors": 16,
           "mismatches": 0,
           "read_calls": 16,
-          "read_ms": 13.32
+          "read_ms": 1.808
         },
         {
           "i": 3,
@@ -582,7 +582,7 @@
           "colors": 16,
           "mismatches": 0,
           "read_calls": 16,
-          "read_ms": 3.66
+          "read_ms": 6.212
         },
         {
           "i": 4,
@@ -591,7 +591,7 @@
           "colors": 16,
           "mismatches": 0,
           "read_calls": 16,
-          "read_ms": 3.422
+          "read_ms": 1.275
         },
         {
           "i": 5,
@@ -600,7 +600,7 @@
           "colors": 16,
           "mismatches": 0,
           "read_calls": 16,
-          "read_ms": 0.935
+          "read_ms": 1.585
         },
         {
           "i": 6,
@@ -609,7 +609,7 @@
           "colors": 16,
           "mismatches": 0,
           "read_calls": 16,
-          "read_ms": 1.433
+          "read_ms": 0.929
         },
         {
           "i": 7,
@@ -618,7 +618,7 @@
           "colors": 16,
           "mismatches": 0,
           "read_calls": 16,
-          "read_ms": 1.951
+          "read_ms": 1.398
         },
         {
           "i": 8,
@@ -627,7 +627,7 @@
           "colors": 16,
           "mismatches": 0,
           "read_calls": 16,
-          "read_ms": 1.726
+          "read_ms": 1.346
         },
         {
           "i": 9,
@@ -636,7 +636,7 @@
           "colors": 16,
           "mismatches": 0,
           "read_calls": 16,
-          "read_ms": 1.292
+          "read_ms": 1.092
         },
         {
           "i": 10,
@@ -645,7 +645,7 @@
           "colors": 16,
           "mismatches": 0,
           "read_calls": 16,
-          "read_ms": 1.264
+          "read_ms": 1.216
         },
         {
           "i": 11,
@@ -654,7 +654,7 @@
           "colors": 16,
           "mismatches": 0,
           "read_calls": 16,
-          "read_ms": 1.09
+          "read_ms": 2.15
         }
       ]
     }
@@ -664,11 +664,11 @@
       "batch": "sample-00",
       "path": "A",
       "colors": 4096,
-      "job_wall_s": 0.313,
-      "job_duration_s": 0.2356,
+      "job_wall_s": 0.464,
+      "job_duration_s": 0.4187,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 215.29,
+      "read_ms": 399.228,
       "chunks": 16,
       "mismatches": 0
     },
@@ -677,10 +677,10 @@
       "path": "B",
       "colors": 4096,
       "job_wall_s": 0.003,
-      "job_duration_s": 0.2497,
+      "job_duration_s": 0.4211,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 227.654,
+      "read_ms": 401.869,
       "chunks": 16,
       "mismatches": 0
     },
@@ -688,11 +688,11 @@
       "batch": "sample-01",
       "path": "A",
       "colors": 4096,
-      "job_wall_s": 0.315,
-      "job_duration_s": 0.262,
+      "job_wall_s": 0.466,
+      "job_duration_s": 0.3254,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 241.583,
+      "read_ms": 304.835,
       "chunks": 16,
       "mismatches": 0
     },
@@ -701,10 +701,10 @@
       "path": "B",
       "colors": 4096,
       "job_wall_s": 0.004,
-      "job_duration_s": 0.2454,
+      "job_duration_s": 0.3251,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 224.501,
+      "read_ms": 305.429,
       "chunks": 16,
       "mismatches": 0
     },
@@ -712,11 +712,11 @@
       "batch": "sample-02",
       "path": "A",
       "colors": 4096,
-      "job_wall_s": 0.311,
-      "job_duration_s": 0.2039,
+      "job_wall_s": 0.312,
+      "job_duration_s": 0.2256,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 185.152,
+      "read_ms": 207.367,
       "chunks": 16,
       "mismatches": 0
     },
@@ -724,11 +724,11 @@
       "batch": "sample-02",
       "path": "B",
       "colors": 4096,
-      "job_wall_s": 0.004,
-      "job_duration_s": 0.1997,
+      "job_wall_s": 0.007,
+      "job_duration_s": 0.2259,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 181.773,
+      "read_ms": 204.357,
       "chunks": 16,
       "mismatches": 0
     },
@@ -736,11 +736,11 @@
       "batch": "sample-03",
       "path": "A",
       "colors": 4096,
-      "job_wall_s": 0.31,
-      "job_duration_s": 0.2036,
+      "job_wall_s": 0.158,
+      "job_duration_s": 0.1272,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 187.55,
+      "read_ms": 108.428,
       "chunks": 16,
       "mismatches": 0
     },
@@ -749,10 +749,10 @@
       "path": "B",
       "colors": 4096,
       "job_wall_s": 0.004,
-      "job_duration_s": 0.206,
+      "job_duration_s": 0.1257,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 188.868,
+      "read_ms": 107.369,
       "chunks": 16,
       "mismatches": 0
     },
@@ -760,11 +760,11 @@
       "batch": "sample-04",
       "path": "A",
       "colors": 4096,
-      "job_wall_s": 0.312,
-      "job_duration_s": 0.2529,
+      "job_wall_s": 0.16,
+      "job_duration_s": 0.0677,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 232.834,
+      "read_ms": 50.311,
       "chunks": 16,
       "mismatches": 0
     },
@@ -772,11 +772,11 @@
       "batch": "sample-04",
       "path": "B",
       "colors": 4096,
-      "job_wall_s": 0.004,
-      "job_duration_s": 0.1982,
+      "job_wall_s": 0.002,
+      "job_duration_s": 0.0646,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 181.018,
+      "read_ms": 47.713,
       "chunks": 16,
       "mismatches": 0
     },
@@ -784,11 +784,11 @@
       "batch": "sample-05",
       "path": "A",
       "colors": 4096,
-      "job_wall_s": 0.312,
-      "job_duration_s": 0.2159,
+      "job_wall_s": 0.156,
+      "job_duration_s": 0.0281,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 197.31,
+      "read_ms": 16.581,
       "chunks": 16,
       "mismatches": 0
     },
@@ -796,11 +796,11 @@
       "batch": "sample-05",
       "path": "B",
       "colors": 4096,
-      "job_wall_s": 0.004,
-      "job_duration_s": 0.2122,
+      "job_wall_s": 0.003,
+      "job_duration_s": 0.0307,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 194.038,
+      "read_ms": 19.027,
       "chunks": 16,
       "mismatches": 0
     },
@@ -808,11 +808,11 @@
       "batch": "sample-06",
       "path": "A",
       "colors": 4096,
-      "job_wall_s": 0.312,
-      "job_duration_s": 0.2453,
+      "job_wall_s": 0.158,
+      "job_duration_s": 0.0299,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 226.65,
+      "read_ms": 15.526,
       "chunks": 16,
       "mismatches": 0
     },
@@ -821,10 +821,10 @@
       "path": "B",
       "colors": 4096,
       "job_wall_s": 0.003,
-      "job_duration_s": 0.2315,
+      "job_duration_s": 0.0282,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 213.366,
+      "read_ms": 12.038,
       "chunks": 16,
       "mismatches": 0
     },
@@ -832,11 +832,11 @@
       "batch": "sample-07",
       "path": "A",
       "colors": 4096,
-      "job_wall_s": 0.313,
-      "job_duration_s": 0.222,
+      "job_wall_s": 0.157,
+      "job_duration_s": 0.0287,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 201.773,
+      "read_ms": 12.835,
       "chunks": 16,
       "mismatches": 0
     },
@@ -844,11 +844,11 @@
       "batch": "sample-07",
       "path": "B",
       "colors": 4096,
-      "job_wall_s": 0.004,
-      "job_duration_s": 0.2391,
+      "job_wall_s": 0.003,
+      "job_duration_s": 0.0274,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 217.755,
+      "read_ms": 11.326,
       "chunks": 16,
       "mismatches": 0
     },
@@ -856,11 +856,11 @@
       "batch": "sample-08",
       "path": "A",
       "colors": 4096,
-      "job_wall_s": 0.31,
-      "job_duration_s": 0.2409,
+      "job_wall_s": 0.157,
+      "job_duration_s": 0.0198,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 222.65,
+      "read_ms": 8.826,
       "chunks": 16,
       "mismatches": 0
     },
@@ -868,11 +868,11 @@
       "batch": "sample-08",
       "path": "B",
       "colors": 4096,
-      "job_wall_s": 0.004,
-      "job_duration_s": 0.1972,
+      "job_wall_s": 0.002,
+      "job_duration_s": 0.0195,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 180.166,
+      "read_ms": 9.155,
       "chunks": 16,
       "mismatches": 0
     },
@@ -880,11 +880,11 @@
       "batch": "sample-09",
       "path": "A",
       "colors": 4096,
-      "job_wall_s": 0.312,
-      "job_duration_s": 0.2434,
+      "job_wall_s": 0.157,
+      "job_duration_s": 0.0284,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 224.801,
+      "read_ms": 12.875,
       "chunks": 16,
       "mismatches": 0
     },
@@ -892,11 +892,11 @@
       "batch": "sample-09",
       "path": "B",
       "colors": 4096,
-      "job_wall_s": 0.004,
-      "job_duration_s": 0.2555,
+      "job_wall_s": 0.003,
+      "job_duration_s": 0.0386,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 234.022,
+      "read_ms": 16.076,
       "chunks": 16,
       "mismatches": 0
     },
@@ -904,11 +904,11 @@
       "batch": "sample-10",
       "path": "A",
       "colors": 4096,
-      "job_wall_s": 0.315,
-      "job_duration_s": 0.2433,
+      "job_wall_s": 0.157,
+      "job_duration_s": 0.0186,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 221.078,
+      "read_ms": 8.398,
       "chunks": 16,
       "mismatches": 0
     },
@@ -917,10 +917,10 @@
       "path": "B",
       "colors": 4096,
       "job_wall_s": 0.003,
-      "job_duration_s": 0.2372,
+      "job_duration_s": 0.0228,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 215.545,
+      "read_ms": 9.503,
       "chunks": 16,
       "mismatches": 0
     },
@@ -928,47 +928,47 @@
       "batch": "sample-11",
       "path": "A",
       "colors": 4096,
-      "job_wall_s": 0.313,
-      "job_duration_s": 0.252,
+      "job_wall_s": 0.156,
+      "job_duration_s": 0.0203,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 229.98,
+      "read_ms": 9.035,
       "chunks": 16,
       "mismatches": 0
     },
     {
       "batch": "sample-11",
+      "path": "B",
+      "colors": 4096,
+      "job_wall_s": 0.002,
+      "job_duration_s": 0.019,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 8.384,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-12",
+      "path": "A",
+      "colors": 4096,
+      "job_wall_s": 0.157,
+      "job_duration_s": 0.0188,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 8.178,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-12",
       "path": "B",
       "colors": 4096,
       "job_wall_s": 0.004,
-      "job_duration_s": 0.2504,
+      "job_duration_s": 0.0186,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 228.566,
-      "chunks": 16,
-      "mismatches": 0
-    },
-    {
-      "batch": "sample-12",
-      "path": "A",
-      "colors": 4096,
-      "job_wall_s": 0.314,
-      "job_duration_s": 0.2651,
-      "read_calls": 4096,
-      "read_bytes": 16777216,
-      "read_ms": 241.186,
-      "chunks": 16,
-      "mismatches": 0
-    },
-    {
-      "batch": "sample-12",
-      "path": "B",
-      "colors": 4096,
-      "job_wall_s": 0.003,
-      "job_duration_s": 0.2646,
-      "read_calls": 4096,
-      "read_bytes": 16777216,
-      "read_ms": 242.656,
+      "read_ms": 8.159,
       "chunks": 16,
       "mismatches": 0
     },
@@ -976,11 +976,11 @@
       "batch": "sample-13",
       "path": "A",
       "colors": 4096,
-      "job_wall_s": 0.313,
-      "job_duration_s": 0.2528,
+      "job_wall_s": 0.157,
+      "job_duration_s": 0.0282,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 232.052,
+      "read_ms": 12.391,
       "chunks": 16,
       "mismatches": 0
     },
@@ -988,11 +988,11 @@
       "batch": "sample-13",
       "path": "B",
       "colors": 4096,
-      "job_wall_s": 0.005,
-      "job_duration_s": 0.2312,
+      "job_wall_s": 0.002,
+      "job_duration_s": 0.0271,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 212.423,
+      "read_ms": 11.822,
       "chunks": 16,
       "mismatches": 0
     },
@@ -1000,11 +1000,11 @@
       "batch": "sample-14",
       "path": "A",
       "colors": 4096,
-      "job_wall_s": 0.312,
-      "job_duration_s": 0.2272,
+      "job_wall_s": 0.158,
+      "job_duration_s": 0.028,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 205.635,
+      "read_ms": 11.859,
       "chunks": 16,
       "mismatches": 0
     },
@@ -1013,10 +1013,10 @@
       "path": "B",
       "colors": 4096,
       "job_wall_s": 0.003,
-      "job_duration_s": 0.2599,
+      "job_duration_s": 0.0183,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 238.955,
+      "read_ms": 8.173,
       "chunks": 16,
       "mismatches": 0
     },
@@ -1024,11 +1024,11 @@
       "batch": "sample-15",
       "path": "A",
       "colors": 4096,
-      "job_wall_s": 0.312,
-      "job_duration_s": 0.2632,
+      "job_wall_s": 0.157,
+      "job_duration_s": 0.0189,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 241.315,
+      "read_ms": 8.967,
       "chunks": 16,
       "mismatches": 0
     },
@@ -1037,10 +1037,10 @@
       "path": "B",
       "colors": 4096,
       "job_wall_s": 0.003,
-      "job_duration_s": 0.2616,
+      "job_duration_s": 0.0177,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 240.15,
+      "read_ms": 8.096,
       "chunks": 16,
       "mismatches": 0
     },
@@ -1048,11 +1048,11 @@
       "batch": "sample-16",
       "path": "A",
       "colors": 4096,
-      "job_wall_s": 0.312,
-      "job_duration_s": 0.2588,
+      "job_wall_s": 0.156,
+      "job_duration_s": 0.0252,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 235.735,
+      "read_ms": 10.961,
       "chunks": 16,
       "mismatches": 0
     },
@@ -1061,10 +1061,10 @@
       "path": "B",
       "colors": 4096,
       "job_wall_s": 0.003,
-      "job_duration_s": 0.2402,
+      "job_duration_s": 0.0185,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 220.587,
+      "read_ms": 8.306,
       "chunks": 16,
       "mismatches": 0
     },
@@ -1072,11 +1072,11 @@
       "batch": "sample-17",
       "path": "A",
       "colors": 4096,
-      "job_wall_s": 0.312,
-      "job_duration_s": 0.2612,
+      "job_wall_s": 0.156,
+      "job_duration_s": 0.0199,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 240.327,
+      "read_ms": 9.259,
       "chunks": 16,
       "mismatches": 0
     },
@@ -1085,10 +1085,10 @@
       "path": "B",
       "colors": 4096,
       "job_wall_s": 0.003,
-      "job_duration_s": 0.2501,
+      "job_duration_s": 0.0368,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 229.835,
+      "read_ms": 14.672,
       "chunks": 16,
       "mismatches": 0
     },
@@ -1096,11 +1096,11 @@
       "batch": "sample-18",
       "path": "A",
       "colors": 4096,
-      "job_wall_s": 0.314,
-      "job_duration_s": 0.3035,
+      "job_wall_s": 0.157,
+      "job_duration_s": 0.0193,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 280.279,
+      "read_ms": 8.771,
       "chunks": 16,
       "mismatches": 0
     },
@@ -1109,10 +1109,10 @@
       "path": "B",
       "colors": 4096,
       "job_wall_s": 0.003,
-      "job_duration_s": 0.2822,
+      "job_duration_s": 0.0188,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 257.909,
+      "read_ms": 8.038,
       "chunks": 16,
       "mismatches": 0
     },
@@ -1120,11 +1120,11 @@
       "batch": "sample-19",
       "path": "A",
       "colors": 4096,
-      "job_wall_s": 0.315,
-      "job_duration_s": 0.2602,
+      "job_wall_s": 0.156,
+      "job_duration_s": 0.0187,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 237.994,
+      "read_ms": 8.514,
       "chunks": 16,
       "mismatches": 0
     },
@@ -1132,11 +1132,11 @@
       "batch": "sample-19",
       "path": "B",
       "colors": 4096,
-      "job_wall_s": 0.003,
-      "job_duration_s": 0.2925,
+      "job_wall_s": 0.002,
+      "job_duration_s": 0.018,
       "read_calls": 4096,
       "read_bytes": 16777216,
-      "read_ms": 265.585,
+      "read_ms": 7.911,
       "chunks": 16,
       "mismatches": 0
     }
@@ -1145,7 +1145,7 @@
     "runs": 40,
     "colors_per_path": 81920,
     "read_calls_total": 163840,
-    "read_ms_total": 8896.5,
+    "read_ms_total": 2460.6,
     "read_bytes_total": 671088640
   },
   "release": {
@@ -1153,20 +1153,20 @@
       "processed": 8192,
       "total": 8192,
       "read_calls": 4096,
-      "read_ms": 248.274,
+      "read_ms": 14.134,
       "mismatches": 0
     },
     "B": {
       "processed": 8192,
       "total": 8192,
       "read_calls": 4096,
-      "read_ms": 283.867,
+      "read_ms": 6.549,
       "mismatches": 0
     }
   },
   "rollback_full": {
     "http": 200,
-    "ms": 236.1,
+    "ms": 216.3,
     "response": {
       "mode": "full",
       "ok": true,
@@ -1177,22 +1177,22 @@
             "label": "原读法（整表驻留内存）",
             "mode": "full",
             "ok": true,
-            "pid": 10285,
-            "pss_kb": 83762,
+            "pid": 404,
+            "pss_kb": 82666,
             "reader": {
               "load_bytes": 67108864,
               "load_read_calls": 64,
-              "load_read_ms": 145.093,
-              "load_wall_s": 0.1721,
+              "load_read_ms": 94.281,
+              "load_wall_s": 0.1394,
               "mode": "full",
               "resident_bytes": 67108864
             },
             "station": "A",
             "stats": {
-              "read_bytes": 487260160,
-              "read_calls": 86320,
-              "read_mib": 464.688,
-              "read_ms": 5078.065
+              "read_bytes": 487194624,
+              "read_calls": 86304,
+              "read_mib": 464.625,
+              "read_ms": 1448.499
             }
           }
         },
@@ -1202,22 +1202,22 @@
             "label": "原读法（整表驻留内存）",
             "mode": "full",
             "ok": true,
-            "pid": 10287,
-            "pss_kb": 83972,
+            "pid": 405,
+            "pss_kb": 82603,
             "reader": {
               "load_bytes": 67108864,
               "load_read_calls": 64,
-              "load_read_ms": 150.491,
-              "load_wall_s": 0.1773,
+              "load_read_ms": 93.403,
+              "load_wall_s": 0.1411,
               "mode": "full",
               "resident_bytes": 67108864
             },
             "station": "B",
             "stats": {
-              "read_bytes": 487260160,
-              "read_calls": 86320,
-              "read_mib": 464.688,
-              "read_ms": 4987.068
+              "read_bytes": 487129088,
+              "read_calls": 86288,
+              "read_mib": 464.562,
+              "read_ms": 1433.884
             }
           }
         }
@@ -1235,7 +1235,7 @@
           "colors": 16,
           "mismatches": 0,
           "read_calls": 16,
-          "read_ms": 48.802
+          "read_ms": 1.746
         },
         {
           "i": 1,
@@ -1244,7 +1244,7 @@
           "colors": 16,
           "mismatches": 0,
           "read_calls": 16,
-          "read_ms": 1.433
+          "read_ms": 12.245
         },
         {
           "i": 2,
@@ -1253,7 +1253,7 @@
           "colors": 16,
           "mismatches": 0,
           "read_calls": 16,
-          "read_ms": 51.369
+          "read_ms": 0.545
         },
         {
           "i": 3,
@@ -1262,7 +1262,7 @@
           "colors": 16,
           "mismatches": 0,
           "read_calls": 16,
-          "read_ms": 18.357
+          "read_ms": 1.373
         },
         {
           "i": 4,
@@ -1271,7 +1271,7 @@
           "colors": 16,
           "mismatches": 0,
           "read_calls": 16,
-          "read_ms": 9.885
+          "read_ms": 3.344
         },
         {
           "i": 5,
@@ -1280,7 +1280,7 @@
           "colors": 16,
           "mismatches": 0,
           "read_calls": 16,
-          "read_ms": 55.397
+          "read_ms": 1.769
         },
         {
           "i": 6,
@@ -1289,7 +1289,7 @@
           "colors": 16,
           "mismatches": 0,
           "read_calls": 16,
-          "read_ms": 2.937
+          "read_ms": 5.967
         },
         {
           "i": 7,
@@ -1298,7 +1298,7 @@
           "colors": 16,
           "mismatches": 0,
           "read_calls": 16,
-          "read_ms": 12.521
+          "read_ms": 0.071
         },
         {
           "i": 8,
@@ -1306,8 +1306,8 @@
           "ok": true,
           "colors": 16,
           "mismatches": 0,
-          "read_calls": 16,
-          "read_ms": 10.822
+          "read_calls": 0,
+          "read_ms": 0.0
         },
         {
           "i": 9,
@@ -1315,8 +1315,8 @@
           "ok": true,
           "colors": 16,
           "mismatches": 0,
-          "read_calls": 16,
-          "read_ms": 10.364
+          "read_calls": 0,
+          "read_ms": 0.0
         },
         {
           "i": 10,
@@ -1324,8 +1324,8 @@
           "ok": true,
           "colors": 16,
           "mismatches": 0,
-          "read_calls": 16,
-          "read_ms": 4.419
+          "read_calls": 0,
+          "read_ms": 0.0
         },
         {
           "i": 11,
@@ -1451,15 +1451,15 @@
     "source": "proc_sum_kb",
     "limit_kb": 114688,
     "limit_mib": 112,
-    "paged_round_peak_kb": 38938,
-    "paged_round_peak_mib": 38.03,
-    "full_baseline_peak_kb": 159733,
-    "full_baseline_peak_mib": 155.99,
-    "rollback_full_peak_kb": 172814,
-    "rollback_full_peak_mib": 168.76,
-    "samples": 70,
-    "csv": "/workspace/results/pss_series.csv"
+    "paged_round_peak_kb": 30907,
+    "paged_round_peak_mib": 30.18,
+    "full_baseline_peak_kb": 54633,
+    "full_baseline_peak_mib": 53.35,
+    "rollback_full_peak_kb": 165610,
+    "rollback_full_peak_mib": 161.73,
+    "samples": 59,
+    "csv": "/workspace/results/regression/pss_series.csv"
   },
-  "finished_at": "2026-12-08T20:34:56.560434+00:00",
-  "pss_series_csv": "/workspace/results/pss_series.csv"
+  "finished_at": "2026-12-09T03:51:16.735544+00:00",
+  "pss_series_csv": "/workspace/results/regression/pss_series.csv"
 }

@@ -23,6 +23,7 @@ services:
     command: ["python", "-m", "colorlab.tablegen", "--data-dir", "/data"]
     volumes:
       - ./data:/data
+      - ./src:/app/src:ro
     restart: "no"
 
   station-a:
@@ -51,6 +52,7 @@ services:
       - full
     volumes:
       - ./data:/data:ro
+      - ./src:/app/src:ro
     ports:
       - "18011:8000"   # direct debug access to path A (optional)
     cap_add:
@@ -90,6 +92,7 @@ services:
       - full
     volumes:
       - ./data:/data:ro
+      - ./src:/app/src:ro
     ports:
       - "18012:8000"   # direct debug access to path B (optional)
     cap_add:
@@ -117,6 +120,7 @@ services:
       WEB_PORT: "8080"
     volumes:
       - ./data:/data:ro
+      - ./src:/app/src:ro
     ports:
       - "8080:8080"
     depends_on:

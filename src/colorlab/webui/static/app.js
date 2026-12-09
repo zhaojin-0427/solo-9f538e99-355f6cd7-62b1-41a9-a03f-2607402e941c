@@ -3,11 +3,17 @@
 
 const $ = (sel) => document.querySelector(sel);
 const PSS_LIMIT_FALLBACK = 112;
+// Batches at or below this size auto-render the full inline table (keeps the
+// small-batch review flow and the DOM smoke test intact).  Larger batches
+// (e.g. the cycled 200,000-color batch_00) never pull/render the whole
+// result set: the card offers row-number lookup and a streaming CSV download.
+const AUTO_FULL_RENDER_MAX = 8192;
+const FULL_TABLE_LIMIT = 20000;
 
 const state = {
   config: null,
   lastPid: { A: null, B: null },
-  watchers: new Map(), // key -> { key, jid, label, el, rows, rowsLoaded }
+  watchers: new Map(), // key -> { key, jid, label, el, rows, rowsLoaded, total }
 };
 
 // --------------------------------------------------------------------------
@@ -246,12 +252,19 @@ function addJobCard(key, jid, label, total) {
       <button class="btn btn-mini" data-act="pause" data-key="${key}" data-jid="${jid}">暂停</button>
       <button class="btn btn-mini" data-act="resume" data-key="${key}" data-jid="${jid}" disabled>继续放行</button>
       <button class="btn btn-mini" data-act="results" data-key="${key}" data-jid="${jid}" disabled>查看逐色结果</button>
-      <button class="btn btn-mini" data-act="csv" data-key="${key}" data-jid="${jid}" disabled>下载 CSV</button>
+      <button class="btn btn-mini btn-primary" data-act="csv" data-key="${key}" data-jid="${jid}" disabled>下载整批 CSV</button>
       <button class="btn btn-mini" data-act="delete" data-key="${key}" data-jid="${jid}">移除</button>
+    </div>
+    <div class="row-check">
+      <span class="rc-label">按行号核对</span>
+      <input type="number" class="rc-input" data-role="row-no" min="1" max="${total}" step="1"
+             placeholder="行号 1–${total}" inputmode="numeric" aria-label="按行号核对（1 起）">
+      <button class="btn btn-mini btn-primary" data-act="row" data-key="${key}" data-jid="${jid}" disabled>核对该行</button>
+      <span class="rc-result" data-role="row-result" aria-live="polite"></span>
     </div>
     <div class="result-slot"></div>`;
   list.prepend(el);
-  const w = { key, jid, label, el, rows: null, rowsLoaded: false };
+  const w = { key, jid, label, el, rows: null, rowsLoaded: false, total: total || 0 };
   state.watchers.set(`${key}:${jid}`, w);
   updateJobCount();
   return w;
@@ -269,6 +282,7 @@ function updateJobCount() {
 function renderJobSnapshot(w, s) {
   const el = w.el;
   el.className = `job-card ${s.status}`;
+  if (Number.isInteger(s.total) && s.total > 0) w.total = s.total;
   const pill = el.querySelector(".status-pill");
   const statusText = { queued: "排队", running: "查色中", paused: "已暂停（挂起）", done: "已完成", error: "失败" }[s.status] || s.status;
   pill.className = `status-pill status-${s.status}`;
@@ -283,6 +297,13 @@ function renderJobSnapshot(w, s) {
   const done = s.status === "done";
   el.querySelector('[data-act="results"]').disabled = !done;
   el.querySelector('[data-act="csv"]').disabled = !done;
+  const rowBtn = el.querySelector('[data-act="row"]');
+  if (rowBtn) rowBtn.disabled = !done;
+  const rowInput = el.querySelector('[data-role="row-no"]');
+  if (rowInput && w.total) {
+    rowInput.max = String(w.total);
+    rowInput.placeholder = `行号 1–${w.total}`;
+  }
   if (s.status === "error" && !el.querySelector(".job-error-text")) {
     const d = document.createElement("div");
     d.className = "job-error-text";
@@ -292,8 +313,14 @@ function renderJobSnapshot(w, s) {
 }
 
 async function fetchAndRenderResults(w) {
-  if (w.rowsLoaded) return;
-  const data = await api(`/api/jobs/${w.key}/${encodeURIComponent(w.jid)}/results`);
+  if (w.rowsLoaded || w.loadingRows) return;
+  w.loadingRows = true;
+  let data;
+  try {
+    data = await api(`/api/jobs/${w.key}/${encodeURIComponent(w.jid)}/results`);
+  } finally {
+    w.loadingRows = false;
+  }
   if (!data || !data.rows) { toast("结果获取失败", "err"); return; }
   w.rows = data.rows;
   w.rowsLoaded = true;
@@ -319,16 +346,67 @@ async function fetchAndRenderResults(w) {
   log(`任务 ${w.jid}（工位 ${w.key}）结果已渲染：${data.rows.length} 色`, "ok");
 }
 
-function downloadCSV(w) {
-  if (!w.rows) return;
-  const lines = ["r,g,b,c,m,y,k"];
-  for (const row of w.rows) lines.push(row.join(","));
-  const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+function csvUrl(w) {
+  return `/api/jobs/${w.key}/${encodeURIComponent(w.jid)}/csv`;
+}
+
+function downloadJobCSV(w) {
+  // The server streams the exact original CSV dialect
+  // (header r,g,b,c,m,y,k; rows in job order; no whole-batch buffering on
+  // the web/station side).  A same-origin anchor lets the browser save the
+  // stream directly; a slow/aborted transfer never touches the result store.
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
+  a.href = csvUrl(w);
+  a.rel = "noopener";
   a.download = `colorlab-${w.key}-${w.jid}.csv`;
+  document.body.appendChild(a);
   a.click();
-  URL.revokeObjectURL(a.href);
+  a.remove();
+  log(`开始下载整批 CSV：任务 ${w.jid}（工位 ${w.key}，共 ${w.total} 行，流式输出）`, "ok");
+}
+
+function renderRowResult(w, data) {
+  const slot = w.el.querySelector('[data-role="row-result"]');
+  if (!slot) return;
+  const [r, g, b, c, m, y, k] = data.values || [];
+  slot.innerHTML = "";
+  const box = document.createElement("span");
+  box.className = "rc-found";
+  const sw = document.createElement("span");
+  sw.className = "swatch";
+  sw.style.background = `rgb(${r},${g},${b})`;
+  box.appendChild(sw);
+  box.appendChild(document.createTextNode(`第 ${data.row_no} 行核对：RGB `));
+  const rgbCode = document.createElement("code");
+  rgbCode.textContent = `${r},${g},${b}`;
+  box.appendChild(rgbCode);
+  box.appendChild(document.createTextNode(" → CMYK "));
+  const cmykCode = document.createElement("code");
+  cmykCode.textContent = `${c},${m},${y},${k}`;
+  box.appendChild(cmykCode);
+  slot.appendChild(box);
+}
+
+async function checkRow(w) {
+  const input = w.el.querySelector('[data-role="row-no"]');
+  const slot = w.el.querySelector('[data-role="row-result"]');
+  const raw = (input?.value || "").trim();
+  const n = Number(raw);
+  if (!raw || !Number.isInteger(n) || n < 1 || (w.total && n > w.total)) {
+    if (slot) slot.innerHTML = `<span class="rc-err">请输入 1–${w.total || "?"} 之间的行号</span>`;
+    toast(`行号须为 1–${w.total} 的整数`, "err");
+    return;
+  }
+  if (slot) slot.innerHTML = `<span class="rc-pending">正在取第 ${n} 行…</span>`;
+  const data = await api(`/api/jobs/${w.key}/${encodeURIComponent(w.jid)}/row?n=${encodeURIComponent(n)}`);
+  if (!data || data._http >= 400 || !Array.isArray(data.values)) {
+    if (slot) slot.innerHTML = `<span class="rc-err">该行查询失败：${escapeHtml(data?.error || `HTTP ${data?._http}`)}</span>`;
+    log(`行号核对失败 ${w.key}/${w.jid}#${n}：${data?.error || data?._http}`, "err");
+    return;
+  }
+  renderRowResult(w, data);
+  const [r, g, b, c, m, y, k] = data.values;
+  log(`任务 ${w.jid}（工位 ${w.key}）第 ${n}/${w.total} 行：RGB(${r},${g},${b}) → CMYK(${c},${m},${y},${k})`, "ok");
 }
 
 async function pollJobs() {
@@ -337,9 +415,13 @@ async function pollJobs() {
       const s = await api(`/api/jobs/${w.key}/${encodeURIComponent(w.jid)}`);
       if (!s || s._http >= 400) continue;
       renderJobSnapshot(w, s);
-      if (s.status === "done" && !w.rowsLoaded) {
-        // Auto-load results for completed jobs (keeps the page ready for review).
+      if (s.status === "done" && !w.rowsLoaded && (s.total || 0) <= AUTO_FULL_RENDER_MAX) {
+        // Small batches: keep the historical auto-load + inline table.
+        // Large batches are served via row lookup + streaming CSV instead.
         await fetchAndRenderResults(w);
+      } else if (s.status === "done" && !w.largeReadyLogged && (s.total || 0) > AUTO_FULL_RENDER_MAX) {
+        w.largeReadyLogged = true;
+        log(`大批次 ${w.jid}（工位 ${w.key}，${s.total} 行）已算完：可用行号核对或下载整批 CSV（流式，不整批取结果）`, "ok");
       }
     } catch (_) { /* transient */ }
   }
@@ -413,24 +495,43 @@ $("#jobList").addEventListener("click", async (e) => {
   } else if (act === "resume") {
     await api(`/api/jobs/${key}/${encodeURIComponent(jid)}/resume`, { method: "POST" });
     log(`已放行任务 ${jid}（工位 ${key}），继续查色`, "ok");
+  } else if (act === "row") {
+    if (w) await checkRow(w);
   } else if (act === "results") {
     if (w) {
       const slot = w.el.querySelector(".result-slot");
-      if (slot.querySelector(".result-wrap")) {
-        slot.querySelector(".result-wrap").remove();
+      const wrap = slot.querySelector(".result-wrap");
+      const hint = slot.querySelector(".large-hint");
+      if (wrap) {
+        wrap.remove();
+      } else if (hint) {
+        hint.remove();
+      } else if ((w.total || 0) > FULL_TABLE_LIMIT) {
+        const d = document.createElement("div");
+        d.className = "large-hint";
+        d.textContent = `本批共 ${w.total} 行，不整表渲染以保证页面与服务内存平稳；请用上方「按行号核对」查任意行，或点「下载整批 CSV」获取全部行（表头、行序、色值与原流程一致）。`;
+        slot.appendChild(d);
       } else {
         await fetchAndRenderResults(w);
       }
     }
   } else if (act === "csv") {
-    if (w && !w.rows) await fetchAndRenderResults(w);
-    if (w) downloadCSV(w);
+    if (w) downloadJobCSV(w);
   } else if (act === "delete") {
     await api(`/api/jobs/${key}/${encodeURIComponent(jid)}`, { method: "DELETE" });
     if (w) w.el.remove();
     state.watchers.delete(`${key}:${jid}`);
     updateJobCount();
   }
+});
+
+// Pressing Enter in the row-number box checks that row.
+$("#jobList").addEventListener("keydown", async (e) => {
+  if (e.key !== "Enter" || !(e.target instanceof HTMLInputElement)
+      || !e.target.matches('input[data-role="row-no"]')) return;
+  const card = e.target.closest(".job-card");
+  const w = state.watchers.get(`${card?.dataset.key}:${card?.dataset.jid}`);
+  if (w) { e.preventDefault(); await checkRow(w); }
 });
 
 // Ctrl+Enter in textarea submits
@@ -445,6 +546,6 @@ $("#rgbInput").addEventListener("keydown", (e) => {
 (async function boot() {
   await loadConfig();
   await refreshStations();
-  log("页面就绪。建议流程：载入「suspended-B0 挂起原批」→ 提交（自动 50% 暂停）→ 两路切省内存 → 各跑 20 批样例 → 放行原批 → 切回原读法", "info");
+  log("页面就绪。大批次完成后可在任务卡按行号核对任一色，或流式下载整批 CSV（不整批取结果、内存平稳）；旧流程（挂起→切省内存→20 批→放行→回退）仍可按原步骤操作", "info");
   setInterval(() => { refreshStations(); pollJobs(); }, 1000);
 })();

@@ -39,6 +39,25 @@ app = Flask(__name__,
             static_url_path="/static")
 
 
+def read_pss_kb() -> int | None:
+    """Pss of the Flask web process from smaps_rollup (falls back to VmRSS)."""
+    try:
+        with open("/proc/self/smaps_rollup", "r", encoding="ascii") as f:
+            for line in f:
+                if line.startswith("Pss:"):
+                    return int(line.split()[1])
+    except OSError:
+        pass
+    try:
+        with open("/proc/self/status", "r", encoding="ascii") as f:
+            for line in f:
+                if line.startswith("VmRSS:"):
+                    return int(line.split()[1])
+    except OSError:
+        pass
+    return None
+
+
 # ---------------------------------------------------------------------------
 # Station HTTP client
 # ---------------------------------------------------------------------------
@@ -78,6 +97,76 @@ def call_both(method: str, path: str, body: dict[str, Any] | None = None,
     with ThreadPoolExecutor(max_workers=len(keys)) as pool:
         futs = {k: pool.submit(station_call, k, method, path, body, timeout) for k in keys}
         return {k: futs[k].result() for k in keys}
+
+
+# ---------------------------------------------------------------------------
+# Streaming station proxy (large result / CSV retrieval)
+# ---------------------------------------------------------------------------
+
+# Headers that describe the streamed body and must pass through verbatim.
+_STREAM_PASSTHROUGH_HEADERS = (
+    "Content-Type", "Content-Disposition", "Content-Range",
+    "Accept-Ranges", "Content-Length",
+)
+
+
+def station_open_stream(key: str, path: str, range_header: str | None = None):
+    """Open a streaming GET to a station; returns the raw urllib response."""
+    if key not in STATIONS:
+        raise ValueError(f"unknown station {key}")
+    url = STATIONS[key]["url"].rstrip("/") + path
+    headers = {"Accept": "text/csv, application/json, */*"}
+    if range_header:
+        headers["Range"] = range_header
+    req = urllib.request.Request(url, headers=headers, method="GET")
+    # No total timeout: a deliberately slow downloader may take minutes;
+    # the socket-level idle timeout is handled by the server pacing reads.
+    return urllib.request.urlopen(req, timeout=None)
+
+
+def stream_job_artifact(key: str, jid: str, suffix: str,
+                        query: str = "", range_header: str | None = None) -> Response:
+    """Proxy a station result artifact (streaming JSON / CSV) without buffering.
+
+    The upstream response is read in fixed 64 KiB chunks and yielded straight
+    to the client, so a 200k-row CSV never materialises in the Flask process.
+    Client disconnects propagate as generator close and close the upstream
+    connection, which unblocks the station's streaming writer.
+    """
+    if not re.match(r"^[A-Za-z0-9_\-]+$", jid):
+        return jsonify({"ok": False, "error": "bad job id"}), 400
+    path = f"/api/jobs/{jid}/{suffix}"
+    if query:
+        path += f"?{query}"
+    try:
+        upstream = station_open_stream(key, path, range_header=range_header)
+    except urllib.error.HTTPError as exc:
+        raw = exc.read()
+        ctype = exc.headers.get("Content-Type", "application/json") if exc.headers else "application/json"
+        return Response(raw, status=exc.code, mimetype=ctype)
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+        return jsonify({"ok": False, "error": f"工位 {key} 不可达: {exc}"}), 502
+
+    headers: dict[str, str] = {}
+    for h in _STREAM_PASSTHROUGH_HEADERS:
+        value = upstream.headers.get(h)
+        if value:
+            headers[h] = value
+
+    def generate():
+        try:
+            while True:
+                chunk = upstream.read(64 * 1024)
+                if not chunk:
+                    break
+                yield chunk
+        finally:
+            try:
+                upstream.close()
+            except OSError:
+                pass
+
+    return Response(generate(), status=upstream.status, headers=headers)
 
 
 # ---------------------------------------------------------------------------
@@ -156,9 +245,23 @@ def api_stations():
     return jsonify({
         "ok": all(isinstance(v, dict) and v.get("ok") for v in out.values()),
         "stations": out,
+        # The web service's own PID/PSS so the large-batch memory gate can
+        # sum "web + the one station that owns the batch" from one API.
+        "web": {"service": "colorlab-web", "pid": os.getpid(), "pss_kb": read_pss_kb()},
         "aggregated_pss_kb": pss_sum if pss_available else None,
         "aggregated_pss_mib": round(pss_sum / 1024, 2) if pss_available else None,
         "pss_limit_mib": PSS_LIMIT_MIB,
+    })
+
+
+@app.get("/api/process")
+def api_process():
+    """Self description of the Flask web process (PID + PSS)."""
+    return jsonify({
+        "ok": True,
+        "service": "colorlab-web",
+        "pid": os.getpid(),
+        "pss_kb": read_pss_kb(),
     })
 
 
@@ -227,7 +330,52 @@ def api_job_status(key: str, jid: str):
 
 @app.get("/api/jobs/<key>/<jid>/results")
 def api_job_results(key: str, jid: str):
-    return _job_proxy(key, jid, "results")
+    """Original results API: same JSON envelope, streamed byte-for-byte from
+    the station (no whole-body buffering in Flask)."""
+    return stream_job_artifact(key, jid, "results")
+
+
+@app.get("/api/jobs/<key>/<jid>/row")
+def api_job_row_query(key: str, jid: str):
+    """Single row by 1-based line number (?n= / ?row= / ?line= ...)."""
+    qs = request.query_string.decode("ascii", "replace")
+    suffix = "row" + (f"?{qs}" if qs else "")
+    return _job_proxy(key, jid, suffix)
+
+
+@app.get("/api/jobs/<key>/<jid>/rows/<int:row_no>")
+def api_job_row_path(key: str, jid: str, row_no: int):
+    return _job_proxy(key, jid, f"rows/{row_no}")
+
+
+@app.get("/api/jobs/<key>/<jid>/results/<int:row_no>")
+def api_job_result_row_path(key: str, jid: str, row_no: int):
+    return _job_proxy(key, jid, f"results/{row_no}")
+
+
+@app.get("/api/jobs/<key>/<jid>/csv")
+def api_job_csv(key: str, jid: str):
+    """Streaming whole-batch CSV download (same header/order/values as before)."""
+    return stream_job_artifact(key, jid, "csv",
+                               range_header=request.headers.get("Range"))
+
+
+@app.get("/api/jobs/<key>/<jid>/results.csv")
+def api_job_results_csv(key: str, jid: str):
+    return stream_job_artifact(key, jid, "results.csv",
+                               range_header=request.headers.get("Range"))
+
+
+@app.get("/api/jobs/<key>/<jid>/results/csv")
+def api_job_results_csv_alias(key: str, jid: str):
+    return stream_job_artifact(key, jid, "results/csv",
+                               range_header=request.headers.get("Range"))
+
+
+@app.get("/api/jobs/<key>/<jid>/download")
+def api_job_download(key: str, jid: str):
+    return stream_job_artifact(key, jid, "download",
+                               range_header=request.headers.get("Range"))
 
 
 @app.post("/api/jobs/<key>/<jid>/<action>")

@@ -1,0 +1,219 @@
+{
+  "started_at": "2026-12-09T04:18:10.395163+00:00",
+  "web": "http://127.0.0.1:8080",
+  "target": "B",
+  "size": 200000,
+  "checks": [
+    {
+      "name": "shipped batch_00 has 4096 colors",
+      "ok": true,
+      "detail": "count=4096"
+    },
+    {
+      "name": "cycled batch expands to requested size",
+      "ok": true,
+      "detail": "size=200000"
+    },
+    {
+      "name": "web + both station PIDs discoverable",
+      "ok": true,
+      "detail": "{\"A\": 6732, \"B\": 6733, \"web\": 6734}"
+    },
+    {
+      "name": "PID A=6732 is the expected ColorLab process",
+      "ok": true,
+      "detail": "python3 -m colorlab.station_server --name A --table /workspace/data/color_table.bin --host 127.0.0.1 --port 8011 --mode "
+    },
+    {
+      "name": "PID B=6733 is the expected ColorLab process",
+      "ok": true,
+      "detail": "python3 -m colorlab.station_server --name B --table /workspace/data/color_table.bin --host 127.0.0.1 --port 8012 --mode "
+    },
+    {
+      "name": "PID web=6734 is the expected ColorLab process",
+      "ok": true,
+      "detail": "python3 -m colorlab.web_server "
+    },
+    {
+      "name": "200k batch accepted by web for one station",
+      "ok": true,
+      "detail": "http=202 resp={\"jobs\": {\"B\": {\"http\": 202, \"payload\": {\"job_id\": \"job-6733-1796789891804-1\", \"ok\": true, \"station\": \"B\", \"status\": \"running\", \"total\": 200000}}}, \"ok\": true}"
+    },
+    {
+      "name": "target station B returned a job id",
+      "ok": true,
+      "detail": "jid=job-6733-1796789891804-1"
+    },
+    {
+      "name": "large batch computed to done (200000/200000)",
+      "ok": true,
+      "detail": "status=done processed=200000 total=200000 error=None"
+    },
+    {
+      "name": "row-number API returns correct color for probe rows (incl. last)",
+      "ok": true,
+      "detail": "probed=[1, 2, 3, 4096, 4097, 8192, 100000, 199999, 200000] failures=[]"
+    },
+    {
+      "name": "path-style /rows/200000 alias works and is correct",
+      "ok": true,
+      "detail": "http=200"
+    },
+    {
+      "name": "invalid row n=0 rejected with 400",
+      "ok": true,
+      "detail": "http=400"
+    },
+    {
+      "name": "invalid row n=200001 rejected with 400",
+      "ok": true,
+      "detail": "http=400"
+    },
+    {
+      "name": "invalid row n='abc' rejected with 400",
+      "ok": true,
+      "detail": "http=400"
+    },
+    {
+      "name": "CSV endpoint answers 200 + text/csv + original header",
+      "ok": true,
+      "detail": "status=200 ctype=text/csv; charset=utf-8 cl=4585689 prefix=b'r,g,b,c,m,y,k\\n0,2,244,255,252,0,11\\n0,83,'"
+    },
+    {
+      "name": "halfway download receives about half the bytes then stops",
+      "ok": true,
+      "detail": "requested=2292844 got=2292844 cl=4585689"
+    },
+    {
+      "name": "after aborted download the LAST row is still web-queryable",
+      "ok": true,
+      "detail": "http=200 values=[54, 237, 174, 196, 0, 67, 18]"
+    },
+    {
+      "name": "same station accepts another sample batch after abort",
+      "ok": true,
+      "detail": "http=202 jid=job-6733-1796789894577-2"
+    },
+    {
+      "name": "batch_01 completes on the same station (4096)",
+      "ok": true,
+      "detail": "status=done processed=4096"
+    },
+    {
+      "name": "batch_01 legacy /results format + all 4096 colors correct",
+      "ok": true,
+      "detail": "http=200 keys=['job_id', 'name', 'total', 'status', 'rows'] mism=0"
+    },
+    {
+      "name": "batch_01 last row via row API correct",
+      "ok": true,
+      "detail": "http=200"
+    },
+    {
+      "name": "slow recovered download returns 200 CSV",
+      "ok": true,
+      "detail": "status=200 bytes=4585689"
+    },
+    {
+      "name": "full CSV byte-identical to original header/order/values dialect",
+      "ok": true,
+      "detail": "got_bytes=4585689 ref_bytes=4585689 first_diff=None"
+    },
+    {
+      "name": "full CSV has header + exactly 200000 rows and every value matches table",
+      "ok": true,
+      "detail": "line_count=200001 mismatches=[]"
+    },
+    {
+      "name": "HTTP Range resume pieces (0-99999 + 100000-) reassemble full CSV",
+      "ok": true,
+      "detail": "codes=206,206 cr1=bytes 0-99999/4585689 cr2=bytes 100000-4585688/4585689 lens=100000,4485689"
+    },
+    {
+      "name": "suffix Range bytes=-256 returns the CSV tail",
+      "ok": true,
+      "detail": "code=206 n=256"
+    },
+    {
+      "name": "legacy /results keeps original envelope/format at 200k",
+      "ok": true,
+      "detail": "http=200 keys=['job_id', 'name', 'total', 'status', 'rows']"
+    },
+    {
+      "name": "legacy /results 200k rows all match cycled batch + table",
+      "ok": true,
+      "detail": "mismatches=0"
+    },
+    {
+      "name": "web + both station PIDs unchanged for the whole scenario",
+      "ok": true,
+      "detail": "initial={'A': 6732, 'B': 6733, 'web': 6734} now={'web': 6734, 'A': 6732, 'B': 6733}"
+    },
+    {
+      "name": "combined web+target PSS peak increase <= 16 MiB",
+      "ok": true,
+      "detail": "delta=0.23 MiB (base=123.83 peak=124.06; source=proc)"
+    }
+  ],
+  "cycled_batch": {
+    "source": "data/samples/batch_00.json",
+    "source_count": 4096,
+    "target_size": 200000,
+    "cycle": "colors[i % 4096]",
+    "first": [
+      0,
+      2,
+      244
+    ],
+    "at_4096": [
+      0,
+      2,
+      244
+    ],
+    "last": [
+      54,
+      237,
+      174
+    ]
+  },
+  "large_job": {
+    "target": "B",
+    "jid": "job-6733-1796789891804-1"
+  },
+  "csv": {
+    "bytes": 4585689,
+    "content_length": 4585689,
+    "content_disposition": "attachment; filename=\"colorlab-B-job-6733-1796789891804-1.csv\""
+  },
+  "pids": {
+    "initial": {
+      "A": 6732,
+      "B": 6733,
+      "web": 6734
+    },
+    "final": {
+      "web": 6734,
+      "A": 6732,
+      "B": 6733
+    }
+  },
+  "pss_gate": {
+    "source": "proc",
+    "baseline_web_plus_target_kb": 126805,
+    "baseline_mib": 123.83,
+    "peak_web_plus_target_kb": 127041,
+    "peak_mib": 124.06,
+    "delta_kb": 236,
+    "delta_mib": 0.23,
+    "gate_limit_delta_mib": 16,
+    "samples": 124,
+    "csv": "/workspace/results/large-final-b/large_pss_series.csv"
+  },
+  "marks": {
+    "submit": 0.806,
+    "done": 1.527,
+    "baseline_settled": 2.727,
+    "abort_half": 3.269,
+    "download_end": 10.014
+  }
+}
