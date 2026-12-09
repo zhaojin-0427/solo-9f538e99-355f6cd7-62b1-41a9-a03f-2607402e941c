@@ -1,0 +1,18 @@
+# ColorLab Flask query page / orchestration proxy.
+FROM python:3.12-slim-bookworm
+
+WORKDIR /app
+
+COPY requirements-web.txt /app/requirements-web.txt
+RUN pip install --no-cache-dir -r /app/requirements-web.txt
+
+COPY src /app/src
+
+ENV PYTHONPATH=/app/src \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    WEB_PORT=8080
+
+EXPOSE 8080
+
+CMD ["python", "-m", "colorlab.web_server"]

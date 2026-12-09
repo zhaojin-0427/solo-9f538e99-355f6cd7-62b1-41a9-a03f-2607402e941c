@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ColorLab 印前查色台 · RGB → CMYK 双工位</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">C</div>
+    <div>
+      <h1>ColorLab 印前查色台</h1>
+      <p class="subtitle">Flask 批量 RGB → 逐色 CMYK · 64 MiB 全色表 · 双常驻工位进程 · 内存读法可切换</p>
+    </div>
+  </div>
+  <div class="pss-gate" id="pssGate" title="两路工位进程 PSS 合计（smaps_rollup），省内存连查轮次阈值 {{ pss_limit_mib }} MiB">
+    <div class="pss-num"><span id="pssSum">–</span><small>MiB</small></div>
+    <div class="pss-meta">
+      <div class="pss-label">两路 PSS 合计 / 阈值 {{ pss_limit_mib }} MiB</div>
+      <div class="pss-bar"><div id="pssBarFill"></div></div>
+      <div class="pss-state" id="pssState">等待工位数据…</div>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- 工位状态与读法切换 -->
+  <section class="card full">
+    <div class="card-head">
+      <h2>两路常驻工位</h2>
+      <div class="head-actions">
+        <button class="btn btn-primary" id="btnAllPaged">两路切到省内存读法</button>
+        <button class="btn btn-warn" id="btnAllFull">两路切回原读法（整表）</button>
+        <span class="hint">切换不重启进程，PID 保持不变；切换期间合法查色照常成功</span>
+      </div>
+    </div>
+    <div class="station-grid" id="stationGrid">
+      <div class="station-card" data-key="A"><div class="loading">正在连接工位 A…</div></div>
+      <div class="station-card" data-key="B"><div class="loading">正在连接工位 B…</div></div>
+    </div>
+  </section>
+
+  <div class="two-col">
+    <!-- 批量输入 -->
+    <section class="card">
+      <div class="card-head"><h2>批量输入 RGB</h2></div>
+      <p class="hint">
+        每行一色，支持 <code>r,g,b</code>、<code>#rrggbb</code>、<code>rrggbb</code>、<code>rgb(r,g,b)</code>；
+        也可用空格/分号分隔。例：<code>255,0,0</code>、<code>#00ff00</code>、<code>0000ff</code>。
+      </p>
+      <textarea id="rgbInput" spellcheck="false" placeholder="255,0,0&#10;0,255,0&#10;0,0,255&#10;#ffffff&#10;..."></textarea>
+      <div class="input-row">
+        <label class="filelike">样例批次
+          <select id="sampleSelect"><option value="">— 选择 20 批样例 / 挂起原批 —</option></select>
+        </label>
+        <button class="btn" id="btnLoadSample">载入样例</button>
+        <button class="btn" id="btnParse">解析文本</button>
+        <span class="parsed-count" id="parsedCount">已解析 0 色</span>
+      </div>
+      <div class="input-row options">
+        <label class="check"><input type="checkbox" id="targetA" checked> 工位 A</label>
+        <label class="check"><input type="checkbox" id="targetB" checked> 工位 B</label>
+        <label class="check"><input type="checkbox" id="autoPause"> 提交后在 50% 处自动暂停（挂起测试）</label>
+      </div>
+      <div class="input-row">
+        <button class="btn btn-go" id="btnSubmit">提交批量查色</button>
+        <span class="hint" id="submitHint">结果逐色返回 CMYK（C,M,Y,K，0–255）</span>
+      </div>
+    </section>
+
+    <!-- 任务列表 -->
+    <section class="card">
+      <div class="card-head"><h2>查色任务</h2><span class="hint" id="jobCount"></span></div>
+      <div id="jobList" class="job-list">
+        <div class="empty">暂无任务。载入样例并提交后，这里显示进度、暂停/继续与逐色结果。</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 活动日志 -->
+  <section class="card full">
+    <div class="card-head"><h2>活动记录</h2><button class="btn btn-small" id="btnClearLog">清空</button></div>
+    <div id="log" class="log"></div>
+  </section>
+
+  <footer class="footer">
+    <p>
+      部署：<code>docker compose up -d --build</code> → 打开 <code>http://localhost:8080</code>；
+      自动化实测：<code>python3 scripts/acceptance.py --web http://localhost:8080</code>。
+      本机沙箱无 Docker 守护进程时，可用 <code>bash scripts/run_local.sh</code> 以相同拓扑原生跑通并生成 strace 证据。
+    </p>
+  </footer>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

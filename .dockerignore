@@ -1,0 +1,9 @@
+.git
+.gitignore
+.tooling
+.localpylibs
+.venv
+results
+data/color_table.bin
+**/__pycache__
+*.pyc

@@ -1,0 +1,85 @@
+{
+  "table_size": 67108864,
+  "page_count": 16384,
+  "stations": {
+    "A": {
+      "log": "/workspace/results/strace-a.trace.log",
+      "size_bytes": 9311385,
+      "table_opens": [
+        {
+          "path": "/workspace/data/color_table.bin",
+          "fd": 3,
+          "ok": true
+        },
+        {
+          "path": "/workspace/data/color_table.bin",
+          "fd": 8,
+          "ok": true
+        },
+        {
+          "path": "/workspace/data/color_table.bin",
+          "fd": 7,
+          "ok": true
+        }
+      ],
+      "full_load_pread_calls": 128,
+      "full_load_chunks_per_burst": 64,
+      "full_load_merged_intervals": [
+        [
+          0,
+          67108864
+        ]
+      ],
+      "full_table_covered": true,
+      "full_covered_bytes": 67108864,
+      "paged_page_pread_calls": 86192,
+      "split_resumed_pread_completions": 206,
+      "distinct_pages_touched_by_pread": 16384,
+      "page_count": 16384,
+      "all_pages_covered_by_pread": true,
+      "missing_pages": [],
+      "other_table_read_calls": 0,
+      "note": "1 MiB pread64 calls are the original full-table load(s) (64 per load: startup + post-release rollback => 128 expected); 4096-byte calls are the memory-saving page reader"
+    },
+    "B": {
+      "log": "/workspace/results/strace-b.trace.log",
+      "size_bytes": 9302007,
+      "table_opens": [
+        {
+          "path": "/workspace/data/color_table.bin",
+          "fd": 3,
+          "ok": true
+        },
+        {
+          "path": "/workspace/data/color_table.bin",
+          "fd": 7,
+          "ok": true
+        },
+        {
+          "path": "/workspace/data/color_table.bin",
+          "fd": 5,
+          "ok": true
+        }
+      ],
+      "full_load_pread_calls": 128,
+      "full_load_chunks_per_burst": 64,
+      "full_load_merged_intervals": [
+        [
+          0,
+          67108864
+        ]
+      ],
+      "full_table_covered": true,
+      "full_covered_bytes": 67108864,
+      "paged_page_pread_calls": 86192,
+      "split_resumed_pread_completions": 136,
+      "distinct_pages_touched_by_pread": 16384,
+      "page_count": 16384,
+      "all_pages_covered_by_pread": true,
+      "missing_pages": [],
+      "other_table_read_calls": 0,
+      "note": "1 MiB pread64 calls are the original full-table load(s) (64 per load: startup + post-release rollback => 128 expected); 4096-byte calls are the memory-saving page reader"
+    }
+  },
+  "all_ok": true
+}

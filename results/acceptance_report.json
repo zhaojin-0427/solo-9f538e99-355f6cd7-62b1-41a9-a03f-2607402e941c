@@ -1,0 +1,1465 @@
+{
+  "started_at": "2026-12-08T20:34:41.276223+00:00",
+  "web": "http://127.0.0.1:8080",
+  "checks": [
+    {
+      "name": "64 MiB table present",
+      "ok": true,
+      "detail": "size=67108864"
+    },
+    {
+      "name": "sample batch 00 has 4096 colors",
+      "ok": true,
+      "detail": "count=4096"
+    },
+    {
+      "name": "sample batch 01 has 4096 colors",
+      "ok": true,
+      "detail": "count=4096"
+    },
+    {
+      "name": "sample batch 02 has 4096 colors",
+      "ok": true,
+      "detail": "count=4096"
+    },
+    {
+      "name": "sample batch 03 has 4096 colors",
+      "ok": true,
+      "detail": "count=4096"
+    },
+    {
+      "name": "sample batch 04 has 4096 colors",
+      "ok": true,
+      "detail": "count=4096"
+    },
+    {
+      "name": "sample batch 05 has 4096 colors",
+      "ok": true,
+      "detail": "count=4096"
+    },
+    {
+      "name": "sample batch 06 has 4096 colors",
+      "ok": true,
+      "detail": "count=4096"
+    },
+    {
+      "name": "sample batch 07 has 4096 colors",
+      "ok": true,
+      "detail": "count=4096"
+    },
+    {
+      "name": "sample batch 08 has 4096 colors",
+      "ok": true,
+      "detail": "count=4096"
+    },
+    {
+      "name": "sample batch 09 has 4096 colors",
+      "ok": true,
+      "detail": "count=4096"
+    },
+    {
+      "name": "sample batch 10 has 4096 colors",
+      "ok": true,
+      "detail": "count=4096"
+    },
+    {
+      "name": "sample batch 11 has 4096 colors",
+      "ok": true,
+      "detail": "count=4096"
+    },
+    {
+      "name": "sample batch 12 has 4096 colors",
+      "ok": true,
+      "detail": "count=4096"
+    },
+    {
+      "name": "sample batch 13 has 4096 colors",
+      "ok": true,
+      "detail": "count=4096"
+    },
+    {
+      "name": "sample batch 14 has 4096 colors",
+      "ok": true,
+      "detail": "count=4096"
+    },
+    {
+      "name": "sample batch 15 has 4096 colors",
+      "ok": true,
+      "detail": "count=4096"
+    },
+    {
+      "name": "sample batch 16 has 4096 colors",
+      "ok": true,
+      "detail": "count=4096"
+    },
+    {
+      "name": "sample batch 17 has 4096 colors",
+      "ok": true,
+      "detail": "count=4096"
+    },
+    {
+      "name": "sample batch 18 has 4096 colors",
+      "ok": true,
+      "detail": "count=4096"
+    },
+    {
+      "name": "sample batch 19 has 4096 colors",
+      "ok": true,
+      "detail": "count=4096"
+    },
+    {
+      "name": "20 batches cover all 16384 4KiB table pages",
+      "ok": true,
+      "detail": "covered=16384/16384"
+    },
+    {
+      "name": "suspended batch has 8192 colors and pause_at=0.5",
+      "ok": true,
+      "detail": "count=8192 pause_at=0.5"
+    },
+    {
+      "name": "both stations resident in full mode at start",
+      "ok": true,
+      "detail": "modes={'A': 'full', 'B': 'full'}"
+    },
+    {
+      "name": "path A B0 paused at half (4096/8192)",
+      "ok": true,
+      "detail": "status=paused processed=4096 auto=True"
+    },
+    {
+      "name": "path B B0 paused at half (4096/8192)",
+      "ok": true,
+      "detail": "status=paused processed=4096 auto=True"
+    },
+    {
+      "name": "path A B0 stays suspended at halfway",
+      "ok": true,
+      "detail": "processed 4096 -> 4096"
+    },
+    {
+      "name": "path B B0 stays suspended at halfway",
+      "ok": true,
+      "detail": "processed 4096 -> 4096"
+    },
+    {
+      "name": "paged switch API ok on both paths",
+      "ok": true,
+      "detail": "http=200"
+    },
+    {
+      "name": "PIDs unchanged after paged switch (two resident processes)",
+      "ok": true,
+      "detail": "before={'A': 10285, 'B': 10287} after={'A': 10285, 'B': 10287}"
+    },
+    {
+      "name": "both paths now report paged mode",
+      "ok": true,
+      "detail": "modes={'A': 'paged', 'B': 'paged'}"
+    },
+    {
+      "name": "concurrent probes during suspended switch all succeed & match table",
+      "ok": true,
+      "detail": "12/12 ok; failures=[]"
+    },
+    {
+      "name": "sample-00 path A: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=215.29 mism=0"
+    },
+    {
+      "name": "sample-00 path B: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=227.654 mism=0"
+    },
+    {
+      "name": "sample-01 path A: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=241.583 mism=0"
+    },
+    {
+      "name": "sample-01 path B: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=224.501 mism=0"
+    },
+    {
+      "name": "sample-02 path A: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=185.152 mism=0"
+    },
+    {
+      "name": "sample-02 path B: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=181.773 mism=0"
+    },
+    {
+      "name": "sample-03 path A: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=187.55 mism=0"
+    },
+    {
+      "name": "sample-03 path B: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=188.868 mism=0"
+    },
+    {
+      "name": "sample-04 path A: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=232.834 mism=0"
+    },
+    {
+      "name": "sample-04 path B: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=181.018 mism=0"
+    },
+    {
+      "name": "sample-05 path A: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=197.31 mism=0"
+    },
+    {
+      "name": "sample-05 path B: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=194.038 mism=0"
+    },
+    {
+      "name": "sample-06 path A: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=226.65 mism=0"
+    },
+    {
+      "name": "sample-06 path B: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=213.366 mism=0"
+    },
+    {
+      "name": "sample-07 path A: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=201.773 mism=0"
+    },
+    {
+      "name": "sample-07 path B: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=217.755 mism=0"
+    },
+    {
+      "name": "sample-08 path A: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=222.65 mism=0"
+    },
+    {
+      "name": "sample-08 path B: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=180.166 mism=0"
+    },
+    {
+      "name": "sample-09 path A: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=224.801 mism=0"
+    },
+    {
+      "name": "sample-09 path B: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=234.022 mism=0"
+    },
+    {
+      "name": "sample-10 path A: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=221.078 mism=0"
+    },
+    {
+      "name": "sample-10 path B: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=215.545 mism=0"
+    },
+    {
+      "name": "sample-11 path A: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=229.98 mism=0"
+    },
+    {
+      "name": "sample-11 path B: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=228.566 mism=0"
+    },
+    {
+      "name": "sample-12 path A: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=241.186 mism=0"
+    },
+    {
+      "name": "sample-12 path B: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=242.656 mism=0"
+    },
+    {
+      "name": "sample-13 path A: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=232.052 mism=0"
+    },
+    {
+      "name": "sample-13 path B: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=212.423 mism=0"
+    },
+    {
+      "name": "sample-14 path A: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=205.635 mism=0"
+    },
+    {
+      "name": "sample-14 path B: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=238.955 mism=0"
+    },
+    {
+      "name": "sample-15 path A: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=241.315 mism=0"
+    },
+    {
+      "name": "sample-15 path B: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=240.15 mism=0"
+    },
+    {
+      "name": "sample-16 path A: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=235.735 mism=0"
+    },
+    {
+      "name": "sample-16 path B: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=220.587 mism=0"
+    },
+    {
+      "name": "sample-17 path A: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=240.327 mism=0"
+    },
+    {
+      "name": "sample-17 path B: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=229.835 mism=0"
+    },
+    {
+      "name": "sample-18 path A: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=280.279 mism=0"
+    },
+    {
+      "name": "sample-18 path B: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=257.909 mism=0"
+    },
+    {
+      "name": "sample-19 path A: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=237.994 mism=0"
+    },
+    {
+      "name": "sample-19 path B: 4096 colors match table",
+      "ok": true,
+      "detail": "calls=4096 read_ms=265.585 mism=0"
+    },
+    {
+      "name": "40 sample runs recorded (20 batches x 2 paths)",
+      "ok": true,
+      "detail": "runs=40"
+    },
+    {
+      "name": "paged read-call count equals queried colors (81920 per path)",
+      "ok": true,
+      "detail": "calls_A=81920 calls_B=81920"
+    },
+    {
+      "name": "resume request accepted for B0 path A",
+      "ok": true,
+      "detail": "http=200"
+    },
+    {
+      "name": "resume request accepted for B0 path B",
+      "ok": true,
+      "detail": "http=200"
+    },
+    {
+      "name": "B0 path A all 8192 colors match table after release",
+      "ok": true,
+      "detail": "processed=8192 calls=4096 read_ms=248.274 mism=0"
+    },
+    {
+      "name": "B0 path B all 8192 colors match table after release",
+      "ok": true,
+      "detail": "processed=8192 calls=4096 read_ms=283.867 mism=0"
+    },
+    {
+      "name": "rollback to full reader ok on both paths",
+      "ok": true,
+      "detail": "http=200"
+    },
+    {
+      "name": "PIDs unchanged after rollback (same two resident processes)",
+      "ok": true,
+      "detail": "initial={'A': 10285, 'B': 10287} paged={'A': 10285, 'B': 10287} full={'A': 10285, 'B': 10287}"
+    },
+    {
+      "name": "both paths back in full mode and re-read whole table (64 x 1MiB calls)",
+      "ok": true,
+      "detail": "{\"A\": {\"load_bytes\": 67108864, \"load_read_calls\": 64, \"load_read_ms\": 145.093, \"load_wall_s\": 0.1721, \"mode\": \"full\", \"resident_bytes\": 67108864}, \"B\": {\"load_bytes\": 67108864, \"load_read_calls\": 64, \"load_read_ms\": 150.491, \"load_wall_s\": 0.1773, \"mode\": \"full\", \"resident_bytes\": 67108864}}"
+    },
+    {
+      "name": "concurrent probes during rollback all succeed & match table",
+      "ok": true,
+      "detail": "24/24 ok; failures=[]"
+    },
+    {
+      "name": "final legitimate query path A succeeds and matches",
+      "ok": true,
+      "detail": "status=done total=12 mism=0"
+    },
+    {
+      "name": "final legitimate query path B succeeds and matches",
+      "ok": true,
+      "detail": "status=done total=12 mism=0"
+    },
+    {
+      "name": "PSS peak of two service processes during paged round <= 112 MiB",
+      "ok": true,
+      "detail": "peak=38.03 MiB (source=proc_sum_kb, limit=112 MiB; full-mode baseline peak=155.99 MiB)"
+    }
+  ],
+  "marks": {
+    "scenario_start": 0.099,
+    "b0_submit": 1.099,
+    "b0_paused": 4.266,
+    "switch_paged_start": 4.267,
+    "switch_paged_done": 4.304,
+    "samples_start": 4.492,
+    "samples_done": 12.405,
+    "release_start": 12.406,
+    "release_done": 12.846,
+    "rollback_start": 14.848,
+    "rollback_done": 15.084,
+    "scenario_end": 15.28
+  },
+  "table_sha256": "e627c97829b11aeb92b25391e0255a409d2fe80fcb195a707c95dd988a0a980c",
+  "coverage": {
+    "pages_total": 16384,
+    "covered_pages": 16384
+  },
+  "initial_stations": {
+    "A": {
+      "pid": 10285,
+      "mode": "full",
+      "pss_kb": 77708,
+      "reader": {
+        "load_bytes": 67108864,
+        "load_read_calls": 64,
+        "load_read_ms": 34.128,
+        "load_wall_s": 0.0709,
+        "mode": "full",
+        "resident_bytes": 67108864
+      }
+    },
+    "B": {
+      "pid": 10287,
+      "mode": "full",
+      "pss_kb": 77675,
+      "reader": {
+        "load_bytes": 67108864,
+        "load_read_calls": 64,
+        "load_read_ms": 35.014,
+        "load_wall_s": 0.0713,
+        "mode": "full",
+        "resident_bytes": 67108864
+      }
+    }
+  },
+  "suspended_batch": {
+    "size": 8192,
+    "jobs": {
+      "A": "job-10285-1796762082413-1",
+      "B": "job-10287-1796762082412-1"
+    }
+  },
+  "switch_paged": {
+    "http": 200,
+    "ms": 37.0,
+    "response": {
+      "mode": "paged",
+      "ok": true,
+      "results": {
+        "A": {
+          "http": 200,
+          "payload": {
+            "label": "省内存读法（4 KiB 分页 pread）",
+            "mode": "paged",
+            "ok": true,
+            "pid": 10285,
+            "pss_kb": 14477,
+            "reader": {
+              "distinct_pages_touched": 0,
+              "lookup_read_bytes": 0,
+              "lookup_read_calls": 0,
+              "lookup_read_ms": 0.0,
+              "mode": "paged",
+              "page_count": 16384,
+              "resident_table_bytes": 0
+            },
+            "station": "A",
+            "stats": {
+              "read_bytes": 67129344,
+              "read_calls": 69,
+              "read_mib": 64.02,
+              "read_ms": 41.109
+            }
+          }
+        },
+        "B": {
+          "http": 200,
+          "payload": {
+            "label": "省内存读法（4 KiB 分页 pread）",
+            "mode": "paged",
+            "ok": true,
+            "pid": 10287,
+            "pss_kb": 14424,
+            "reader": {
+              "distinct_pages_touched": 0,
+              "lookup_read_bytes": 0,
+              "lookup_read_calls": 0,
+              "lookup_read_ms": 0.0,
+              "mode": "paged",
+              "page_count": 16384,
+              "resident_table_bytes": 0
+            },
+            "station": "B",
+            "stats": {
+              "read_bytes": 67121152,
+              "read_calls": 67,
+              "read_mib": 64.012,
+              "read_ms": 39.166
+            }
+          }
+        }
+      }
+    },
+    "probe_wave": {
+      "n": 12,
+      "ok": 12,
+      "failed": 0,
+      "details": [
+        {
+          "i": 0,
+          "key": "A",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 0,
+          "read_ms": 0.0
+        },
+        {
+          "i": 1,
+          "key": "B",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 16,
+          "read_ms": 15.322
+        },
+        {
+          "i": 2,
+          "key": "A",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 16,
+          "read_ms": 13.32
+        },
+        {
+          "i": 3,
+          "key": "B",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 16,
+          "read_ms": 3.66
+        },
+        {
+          "i": 4,
+          "key": "A",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 16,
+          "read_ms": 3.422
+        },
+        {
+          "i": 5,
+          "key": "B",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 16,
+          "read_ms": 0.935
+        },
+        {
+          "i": 6,
+          "key": "A",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 16,
+          "read_ms": 1.433
+        },
+        {
+          "i": 7,
+          "key": "B",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 16,
+          "read_ms": 1.951
+        },
+        {
+          "i": 8,
+          "key": "A",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 16,
+          "read_ms": 1.726
+        },
+        {
+          "i": 9,
+          "key": "B",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 16,
+          "read_ms": 1.292
+        },
+        {
+          "i": 10,
+          "key": "A",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 16,
+          "read_ms": 1.264
+        },
+        {
+          "i": 11,
+          "key": "B",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 16,
+          "read_ms": 1.09
+        }
+      ]
+    }
+  },
+  "sample_runs": [
+    {
+      "batch": "sample-00",
+      "path": "A",
+      "colors": 4096,
+      "job_wall_s": 0.313,
+      "job_duration_s": 0.2356,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 215.29,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-00",
+      "path": "B",
+      "colors": 4096,
+      "job_wall_s": 0.003,
+      "job_duration_s": 0.2497,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 227.654,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-01",
+      "path": "A",
+      "colors": 4096,
+      "job_wall_s": 0.315,
+      "job_duration_s": 0.262,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 241.583,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-01",
+      "path": "B",
+      "colors": 4096,
+      "job_wall_s": 0.004,
+      "job_duration_s": 0.2454,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 224.501,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-02",
+      "path": "A",
+      "colors": 4096,
+      "job_wall_s": 0.311,
+      "job_duration_s": 0.2039,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 185.152,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-02",
+      "path": "B",
+      "colors": 4096,
+      "job_wall_s": 0.004,
+      "job_duration_s": 0.1997,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 181.773,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-03",
+      "path": "A",
+      "colors": 4096,
+      "job_wall_s": 0.31,
+      "job_duration_s": 0.2036,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 187.55,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-03",
+      "path": "B",
+      "colors": 4096,
+      "job_wall_s": 0.004,
+      "job_duration_s": 0.206,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 188.868,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-04",
+      "path": "A",
+      "colors": 4096,
+      "job_wall_s": 0.312,
+      "job_duration_s": 0.2529,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 232.834,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-04",
+      "path": "B",
+      "colors": 4096,
+      "job_wall_s": 0.004,
+      "job_duration_s": 0.1982,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 181.018,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-05",
+      "path": "A",
+      "colors": 4096,
+      "job_wall_s": 0.312,
+      "job_duration_s": 0.2159,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 197.31,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-05",
+      "path": "B",
+      "colors": 4096,
+      "job_wall_s": 0.004,
+      "job_duration_s": 0.2122,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 194.038,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-06",
+      "path": "A",
+      "colors": 4096,
+      "job_wall_s": 0.312,
+      "job_duration_s": 0.2453,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 226.65,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-06",
+      "path": "B",
+      "colors": 4096,
+      "job_wall_s": 0.003,
+      "job_duration_s": 0.2315,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 213.366,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-07",
+      "path": "A",
+      "colors": 4096,
+      "job_wall_s": 0.313,
+      "job_duration_s": 0.222,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 201.773,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-07",
+      "path": "B",
+      "colors": 4096,
+      "job_wall_s": 0.004,
+      "job_duration_s": 0.2391,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 217.755,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-08",
+      "path": "A",
+      "colors": 4096,
+      "job_wall_s": 0.31,
+      "job_duration_s": 0.2409,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 222.65,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-08",
+      "path": "B",
+      "colors": 4096,
+      "job_wall_s": 0.004,
+      "job_duration_s": 0.1972,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 180.166,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-09",
+      "path": "A",
+      "colors": 4096,
+      "job_wall_s": 0.312,
+      "job_duration_s": 0.2434,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 224.801,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-09",
+      "path": "B",
+      "colors": 4096,
+      "job_wall_s": 0.004,
+      "job_duration_s": 0.2555,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 234.022,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-10",
+      "path": "A",
+      "colors": 4096,
+      "job_wall_s": 0.315,
+      "job_duration_s": 0.2433,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 221.078,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-10",
+      "path": "B",
+      "colors": 4096,
+      "job_wall_s": 0.003,
+      "job_duration_s": 0.2372,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 215.545,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-11",
+      "path": "A",
+      "colors": 4096,
+      "job_wall_s": 0.313,
+      "job_duration_s": 0.252,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 229.98,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-11",
+      "path": "B",
+      "colors": 4096,
+      "job_wall_s": 0.004,
+      "job_duration_s": 0.2504,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 228.566,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-12",
+      "path": "A",
+      "colors": 4096,
+      "job_wall_s": 0.314,
+      "job_duration_s": 0.2651,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 241.186,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-12",
+      "path": "B",
+      "colors": 4096,
+      "job_wall_s": 0.003,
+      "job_duration_s": 0.2646,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 242.656,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-13",
+      "path": "A",
+      "colors": 4096,
+      "job_wall_s": 0.313,
+      "job_duration_s": 0.2528,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 232.052,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-13",
+      "path": "B",
+      "colors": 4096,
+      "job_wall_s": 0.005,
+      "job_duration_s": 0.2312,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 212.423,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-14",
+      "path": "A",
+      "colors": 4096,
+      "job_wall_s": 0.312,
+      "job_duration_s": 0.2272,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 205.635,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-14",
+      "path": "B",
+      "colors": 4096,
+      "job_wall_s": 0.003,
+      "job_duration_s": 0.2599,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 238.955,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-15",
+      "path": "A",
+      "colors": 4096,
+      "job_wall_s": 0.312,
+      "job_duration_s": 0.2632,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 241.315,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-15",
+      "path": "B",
+      "colors": 4096,
+      "job_wall_s": 0.003,
+      "job_duration_s": 0.2616,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 240.15,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-16",
+      "path": "A",
+      "colors": 4096,
+      "job_wall_s": 0.312,
+      "job_duration_s": 0.2588,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 235.735,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-16",
+      "path": "B",
+      "colors": 4096,
+      "job_wall_s": 0.003,
+      "job_duration_s": 0.2402,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 220.587,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-17",
+      "path": "A",
+      "colors": 4096,
+      "job_wall_s": 0.312,
+      "job_duration_s": 0.2612,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 240.327,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-17",
+      "path": "B",
+      "colors": 4096,
+      "job_wall_s": 0.003,
+      "job_duration_s": 0.2501,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 229.835,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-18",
+      "path": "A",
+      "colors": 4096,
+      "job_wall_s": 0.314,
+      "job_duration_s": 0.3035,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 280.279,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-18",
+      "path": "B",
+      "colors": 4096,
+      "job_wall_s": 0.003,
+      "job_duration_s": 0.2822,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 257.909,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-19",
+      "path": "A",
+      "colors": 4096,
+      "job_wall_s": 0.315,
+      "job_duration_s": 0.2602,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 237.994,
+      "chunks": 16,
+      "mismatches": 0
+    },
+    {
+      "batch": "sample-19",
+      "path": "B",
+      "colors": 4096,
+      "job_wall_s": 0.003,
+      "job_duration_s": 0.2925,
+      "read_calls": 4096,
+      "read_bytes": 16777216,
+      "read_ms": 265.585,
+      "chunks": 16,
+      "mismatches": 0
+    }
+  ],
+  "sample_totals": {
+    "runs": 40,
+    "colors_per_path": 81920,
+    "read_calls_total": 163840,
+    "read_ms_total": 8896.5,
+    "read_bytes_total": 671088640
+  },
+  "release": {
+    "A": {
+      "processed": 8192,
+      "total": 8192,
+      "read_calls": 4096,
+      "read_ms": 248.274,
+      "mismatches": 0
+    },
+    "B": {
+      "processed": 8192,
+      "total": 8192,
+      "read_calls": 4096,
+      "read_ms": 283.867,
+      "mismatches": 0
+    }
+  },
+  "rollback_full": {
+    "http": 200,
+    "ms": 236.1,
+    "response": {
+      "mode": "full",
+      "ok": true,
+      "results": {
+        "A": {
+          "http": 200,
+          "payload": {
+            "label": "原读法（整表驻留内存）",
+            "mode": "full",
+            "ok": true,
+            "pid": 10285,
+            "pss_kb": 83762,
+            "reader": {
+              "load_bytes": 67108864,
+              "load_read_calls": 64,
+              "load_read_ms": 145.093,
+              "load_wall_s": 0.1721,
+              "mode": "full",
+              "resident_bytes": 67108864
+            },
+            "station": "A",
+            "stats": {
+              "read_bytes": 487260160,
+              "read_calls": 86320,
+              "read_mib": 464.688,
+              "read_ms": 5078.065
+            }
+          }
+        },
+        "B": {
+          "http": 200,
+          "payload": {
+            "label": "原读法（整表驻留内存）",
+            "mode": "full",
+            "ok": true,
+            "pid": 10287,
+            "pss_kb": 83972,
+            "reader": {
+              "load_bytes": 67108864,
+              "load_read_calls": 64,
+              "load_read_ms": 150.491,
+              "load_wall_s": 0.1773,
+              "mode": "full",
+              "resident_bytes": 67108864
+            },
+            "station": "B",
+            "stats": {
+              "read_bytes": 487260160,
+              "read_calls": 86320,
+              "read_mib": 464.688,
+              "read_ms": 4987.068
+            }
+          }
+        }
+      }
+    },
+    "probe_wave": {
+      "n": 24,
+      "ok": 24,
+      "failed": 0,
+      "details": [
+        {
+          "i": 0,
+          "key": "A",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 16,
+          "read_ms": 48.802
+        },
+        {
+          "i": 1,
+          "key": "B",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 16,
+          "read_ms": 1.433
+        },
+        {
+          "i": 2,
+          "key": "A",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 16,
+          "read_ms": 51.369
+        },
+        {
+          "i": 3,
+          "key": "B",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 16,
+          "read_ms": 18.357
+        },
+        {
+          "i": 4,
+          "key": "A",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 16,
+          "read_ms": 9.885
+        },
+        {
+          "i": 5,
+          "key": "B",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 16,
+          "read_ms": 55.397
+        },
+        {
+          "i": 6,
+          "key": "A",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 16,
+          "read_ms": 2.937
+        },
+        {
+          "i": 7,
+          "key": "B",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 16,
+          "read_ms": 12.521
+        },
+        {
+          "i": 8,
+          "key": "A",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 16,
+          "read_ms": 10.822
+        },
+        {
+          "i": 9,
+          "key": "B",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 16,
+          "read_ms": 10.364
+        },
+        {
+          "i": 10,
+          "key": "A",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 16,
+          "read_ms": 4.419
+        },
+        {
+          "i": 11,
+          "key": "B",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 0,
+          "read_ms": 0.0
+        },
+        {
+          "i": 12,
+          "key": "A",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 0,
+          "read_ms": 0.0
+        },
+        {
+          "i": 13,
+          "key": "B",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 0,
+          "read_ms": 0.0
+        },
+        {
+          "i": 14,
+          "key": "A",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 0,
+          "read_ms": 0.0
+        },
+        {
+          "i": 15,
+          "key": "B",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 0,
+          "read_ms": 0.0
+        },
+        {
+          "i": 16,
+          "key": "A",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 0,
+          "read_ms": 0.0
+        },
+        {
+          "i": 17,
+          "key": "B",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 0,
+          "read_ms": 0.0
+        },
+        {
+          "i": 18,
+          "key": "A",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 0,
+          "read_ms": 0.0
+        },
+        {
+          "i": 19,
+          "key": "B",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 0,
+          "read_ms": 0.0
+        },
+        {
+          "i": 20,
+          "key": "A",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 0,
+          "read_ms": 0.0
+        },
+        {
+          "i": 21,
+          "key": "B",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 0,
+          "read_ms": 0.0
+        },
+        {
+          "i": 22,
+          "key": "A",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 0,
+          "read_ms": 0.0
+        },
+        {
+          "i": 23,
+          "key": "B",
+          "ok": true,
+          "colors": 16,
+          "mismatches": 0,
+          "read_calls": 0,
+          "read_ms": 0.0
+        }
+      ]
+    }
+  },
+  "pss": {
+    "source": "proc_sum_kb",
+    "limit_kb": 114688,
+    "limit_mib": 112,
+    "paged_round_peak_kb": 38938,
+    "paged_round_peak_mib": 38.03,
+    "full_baseline_peak_kb": 159733,
+    "full_baseline_peak_mib": 155.99,
+    "rollback_full_peak_kb": 172814,
+    "rollback_full_peak_mib": 168.76,
+    "samples": 70,
+    "csv": "/workspace/results/pss_series.csv"
+  },
+  "finished_at": "2026-12-08T20:34:56.560434+00:00",
+  "pss_series_csv": "/workspace/results/pss_series.csv"
+}
